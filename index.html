@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#020205" />
+    <meta
+      name="description"
+      content="John Paulo Mendez — 3rd Year Computer Science from Philippines."
+    />
+    <script>
+      // First paint uses the same safe default and legacy migration as settings.
+      let theme = 'light'
+      let bootMotion = 'system'
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem('portfolio:experience-settings:v1') || 'null',
+        )
+        if ((saved?.version === 1 || saved?.version === 2) && ['light', 'dark'].includes(saved.theme))
+          theme = saved.theme
+        if ((saved?.version === 1 || saved?.version === 2) && saved.motion === 'less')
+          bootMotion = 'less'
+      } catch {
+        /* Storage is optional; the user's new default is light. */
+      }
+      document.documentElement.dataset.colorTheme = theme
+      document.documentElement.dataset.bootMotion = bootMotion
+      document.documentElement.style.colorScheme = theme
+      document.documentElement.style.backgroundColor =
+        theme === 'light' ? '#f3f5f7' : '#080808'
+      document.querySelector('meta[name="theme-color"]').content =
+        theme === 'light' ? '#f3f5f7' : '#080808'
+      const bootVisibility = () => { document.documentElement.dataset.bootHidden = String(document.hidden) }
+      bootVisibility()
+      document.addEventListener('visibilitychange', bootVisibility)
+      window.addEventListener('portfolio:boot-connected', () => document.removeEventListener('visibilitychange', bootVisibility), { once:true })
+    </script>
+    <style>/* PORTFOLIO_BOOT_CSS */</style>
+    <title>John Paulo Mendez — Computer Science Portfolio</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/profile/profile-v12-32.png?v=2"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="./assets/profile/profile-v12-64.png?v=2"
+    />
+    <link rel="apple-touch-icon" href="./assets/profile/profile-v12-192.png?v=2" />
+  </head>
+  <body>
+    <!-- PORTFOLIO_BOOT_SHELL -->
+    <div id="root" inert aria-busy="true"></div>
+    <script>
+      // A pre-module recovery boundary; ownership transfers once bootstrap runs.
+      (() => {
+        let connected = false
+        const recover = () => {
+          if (connected) return
+          const shell = document.getElementById('portfolio-boot')
+          if (!shell) return
+          shell.dataset.phase = 'FALLBACK'
+          document.getElementById('portfolio-boot-status').textContent =
+            'The interactive view could not start. Reload the page or explore the projects on GitHub.'
+          document.querySelector('[data-boot-retry]').href = location.href
+        }
+        const deadline = setTimeout(recover, 12000)
+        const failed = event => {
+          if (event.target?.id === 'portfolio-bootstrap') recover()
+        }
+        window.addEventListener('error', failed, true)
+        window.addEventListener('portfolio:boot-connected', () => {
+          connected = true
+          clearTimeout(deadline)
+          window.removeEventListener('error', failed, true)
+        }, { once: true })
+      })()
+    </script>
+    <script id="portfolio-bootstrap" type="module" src="/src/bootstrap.ts"></script>
+  </body>
+</html>

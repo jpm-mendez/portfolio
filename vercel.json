@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "testing/waves-intro-20261023-01a16be6": false,
+      "testing/worlds-tubes-20261023-01a16be6": false,
+      "testing/waves-refinement-v2-20261024-01a16be6": false,
+      "testing/tubes-neon-v2-20261024-01a16be6": false,
+      "testing/worlds-smoke-only-20261024-01a16be6": false,
+      "testing/intro-grid-momentum-v3-20261024-01a16be6": false,
+      "testing/angelic-terminal-v1-20261025-01a16be6": false,
+      "testing/terminal-correction-v2-20261025-01a16be6": false,
+      "testing/minimal-loader-v3-20261025-01a16be6": false
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-15",
+  "scope": "v27.5.1 adds Visual Music motion media and a still Hermes Workspace interface preview. Existing Pelagic and Kona refreshes retain their original capture records; Codex \u00d7 Hermes and Kattis retain their restored original Worlds previews. Preserve the existing eight identities, relative order, media and actions, native fields and protected travel.",
+  "entries": [
+    {
+      "name": "pelagic-jellyfish-webgl",
+      "mediaStem": "pelagic-loop-20261013",
+      "sourceRevision": "66dff315da2290959aa3dd4bf92627e4850bab0d",
+      "source": "https://github.com/jpm-mendez/pelagic-jellyfish-webgl/tree/66dff315da2290959aa3dd4bf92627e4850bab0d",
+      "note": "Original native Deep D sanctuary, progress 1 / fixed FOV 50. Original scene, rock lighting and anatomy; 1/60 simulation steps, 30fps capture. Reused 1440x700 frames with disclosed 0.5s lap dissolve; fitted without cropping."
+    },
+    {
+      "name": "konata-hyprland-dotfiles",
+      "mediaStem": "kona-loop-20261013",
+      "sourceRevision": "e1e8ad65ccb7e7b20b82485f959d5249a5ff41b6",
+      "source": "https://github.com/jpm-mendez/konata-hyprland-dotfiles/tree/e1e8ad65ccb7e7b20b82485f959d5249a5ff41b6",
+      "note": "Original native Kona V3 master at 1000/33fps, sampled at 30fps. Reused full 960x540 frames; Wi-Fi SSID and weather privacy edits retained, 0.3s lap dissolve. No upscale or optical-flow frames. Konata artwork remains owned by its rights holders."
+    },
+    {
+      "name": "visual-music",
+      "mediaStem": "visual-music-v2751",
+      "sourceRevision": "41076b775a7c3be27b1867aa410a518cf2be5073",
+      "source": "https://github.com/jpm-mendez/visual-music",
+      "motion": true,
+      "note": "Actual locally captured Visual Music runtime at the recorded source revision. The public website is a newer deployment; this preview documents its captured revision rather than claiming a byte-identical production recording."
+    },
+    {
+      "name": "hermes-workspace",
+      "mediaStem": "hermes-workspace-v2751",
+      "sourceRevision": "5408c825b1ba35a3db73a2ce8e23a2e45c28d186",
+      "source": "https://github.com/jpm-mendez/hermes-workspace/tree/5408c825b1ba35a3db73a2ce8e23a2e45c28d186",
+      "motion": false,
+      "note": "Actual published Hermes Workspace interface, shown as a still with labelled documentation fixtures. The capture establishes interface appearance, without claiming a live inference response or VM qualification."
+    },
+    {
+      "name": "paseo-kona",
+      "mediaStem": "paseo-kona-v282-06db24e78af1",
+      "sourceRevision": "93c7eea0e5229997bc7674003493b99d60118f91",
+      "source": "https://github.com/jpm-mendez/paseo-kona/tree/93c7eea0e5229997bc7674003493b99d60118f91",
+      "motion": false,
+      "note": "Native1600x600README static banner, unchanged bytes. Community theme/integration fork; upstream getpaseo/paseo credited."
+    }
+  ]
+}

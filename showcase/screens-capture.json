@@ -1,0 +1,319 @@
+{
+  "url": "http://127.0.0.1:4194/",
+  "mode": "screens",
+  "observations": [
+    {
+      "label": "signal",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "00\nSIGNAL",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "identity",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "01\nIDENTITY",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "orbital-history",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "02\nORBITAL HISTORY",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "infrastructure",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "03\nINFRASTRUCTURE",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "algorithm",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "04\nALGORITHM FIELD",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "dual-system",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "05\nDUAL SYSTEM",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "human-signal",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "06\nHUMAN SIGNAL",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "horizon",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "07\nHORIZON",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "portrait-signal",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "00\nSIGNAL",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "portrait-infrastructure",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "03\nINFRASTRUCTURE",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "portrait-horizon",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "07\nHORIZON",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    },
+    {
+      "label": "reduced-motion",
+      "title": "John Paulo Mendez — Computer Science Portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "ready": true,
+      "path": "webgl",
+      "chapter": "00\nSIGNAL",
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#signal"
+        },
+        {
+          "text": "GITHUB ↗",
+          "href": "https://github.com/jpm-mendez"
+        },
+        {
+          "text": "GITHUB↗",
+          "href": "https://github.com/jpm-mendez"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

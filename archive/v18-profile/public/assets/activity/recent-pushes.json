@@ -1,0 +1,49 @@
+{
+  "source_url": "https://api.github.com/users/jpm-mendez/events/public?per_page=100",
+  "source_sha256": "48aa66cfbed960ee561d5684c0c503f951e9ac6515f76c0bc9c6276b2e041c13",
+  "fetched_at_utc": "2026-10-08T10:55:46.658638+00:00",
+  "label": "Recent public pushes",
+  "count_unit": "PushEvent records in the returned sample, not commits or annual contributions",
+  "events_returned": 98,
+  "push_events": 83,
+  "range_start": "2026-09-15T23:23:42Z",
+  "range_end": "2026-10-08T09:47:28Z",
+  "repos": [
+    {
+      "full_name": "jpm-mendez/farm-stand",
+      "push_event_count": 46,
+      "href": "https://github.com/jpm-mendez/farm-stand"
+    },
+    {
+      "full_name": "jpm-mendez/jpm-mendez",
+      "push_event_count": 13,
+      "href": "https://github.com/jpm-mendez/jpm-mendez"
+    },
+    {
+      "full_name": "jpm-mendez/konata-hyprland-dotfiles",
+      "push_event_count": 11,
+      "href": "https://github.com/jpm-mendez/konata-hyprland-dotfiles"
+    },
+    {
+      "full_name": "jpm-mendez/Kattis",
+      "push_event_count": 8,
+      "href": "https://github.com/jpm-mendez/Kattis"
+    },
+    {
+      "full_name": "jpm-mendez/pelagic-jellyfish-webgl",
+      "push_event_count": 2,
+      "href": "https://github.com/jpm-mendez/pelagic-jellyfish-webgl"
+    },
+    {
+      "full_name": "jpm-mendez/codex-hermes-router",
+      "push_event_count": 2,
+      "href": "https://github.com/jpm-mendez/codex-hermes-router"
+    },
+    {
+      "full_name": "jpm-mendez/portfolio",
+      "push_event_count": 1,
+      "href": "https://github.com/jpm-mendez/portfolio"
+    }
+  ],
+  "status": "verified-current"
+}
