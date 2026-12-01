@@ -1,0 +1,93 @@
+{
+  "captured_utc": "2026-12-11T00:00:00+00:00",
+  "complete": true,
+  "pages": 1,
+  "public_owner": "jpm-mendez",
+  "count": 6,
+  "repositories": [
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Projects, motion and a living ocean.",
+      "fork": false,
+      "full_name": "jpm-mendez/portfolio",
+      "html_url": "https://github.com/jpm-mendez",
+      "id": 1352586659,
+      "name": "portfolio",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Real-time RVC v2 voice conversion, hotkey soundboard, and virtual mic routing.",
+      "fork": false,
+      "full_name": "jpm-mendez/MikuBoard",
+      "html_url": "https://github.com/jpm-mendez/MikuBoard",
+      "id": 1000000001,
+      "name": "MikuBoard",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Hermes × your local model: a local workspace for projects, conversations and code, with separately gated guest-execution controls.",
+      "fork": false,
+      "full_name": "jpm-mendez/hermes-workspace",
+      "html_url": "https://github.com/jpm-mendez/hermes-workspace",
+      "id": 1492337733,
+      "name": "hermes-workspace",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "On-device feline skin screening with YOLOv11 and clinical triage.",
+      "fork": false,
+      "full_name": "jpm-mendez/Felivet",
+      "html_url": "https://github.com/jpm-mendez/Felivet",
+      "id": 1000000002,
+      "name": "Felivet",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Authority-aware local inference offload for Codex.",
+      "fork": false,
+      "full_name": "jpm-mendez/codex-hermes-router",
+      "html_url": "https://github.com/jpm-mendez/codex-hermes-router",
+      "id": 1492275180,
+      "name": "codex-hermes-router",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Documentation linking my public work.",
+      "fork": false,
+      "full_name": "jpm-mendez/jpm-mendez",
+      "html_url": "https://github.com/jpm-mendez",
+      "id": 1353608040,
+      "name": "jpm-mendez",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-11T00:00:00+00:00"
+    }
+  ]
+}

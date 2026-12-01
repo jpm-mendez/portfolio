@@ -1,0 +1,146 @@
+import snapshot from './publicRepositories.json'
+import order from './projectOrder.json'
+import { withBase } from '../core/baseUrl'
+
+export interface Project {
+  id: string
+  fullName: string
+  title: string
+  titleLines: string[]
+  description: string
+  kind: 'webgl' | 'desktop' | 'cli' | 'web' | 'code' | 'documentation'
+  presentation: 'media' | 'gravity' | 'activity'
+  previewMotion: boolean
+  accent: string
+  publishedRevision: string
+  capturedSourceRevision: string
+  repository: string
+  upstream?: string
+  action: { kind: 'link'; label: string; href: string }
+  image: string
+  portrait: string
+  video: string
+  mp4: string
+  portraitVideo: string
+  portraitMp4: string
+  gif: string
+  portraitGif: string
+  background: string
+}
+
+const content = [
+  [
+    'portfolio',
+    'Portfolio',
+    ['Portfolio'],
+    'Projects, motion and a living ocean.',
+    'webgl',
+    '/assets/previews/portfolio-poster.webp',
+    '#020b17',
+  ],
+  [
+    'MikuBoard',
+    'MikuBoard',
+    ['MikuBoard'],
+    'Real-time RVC v2 voice conversion, hotkey soundboard, and virtual mic routing.',
+    'desktop',
+    '/assets/previews/mikuboard.svg',
+    '#020b17',
+  ],
+  [
+    'hermes-workspace',
+    'Hermes Workspace',
+    ['Hermes', 'Workspace'],
+    'Local conversations, persistent projects and explicit boundaries.',
+    'web',
+    '/assets/previews/hermes-workspace-v2751-poster.webp',
+    '#08111f',
+  ],
+  [
+    'Felivet',
+    'FeliVet Insight',
+    ['FeliVet', 'Insight'],
+    'On-device feline skin screening with YOLOv11 and clinical triage.',
+    'web',
+    '/assets/previews/felivet.svg',
+    '#08111f',
+  ],
+  [
+    'codex-hermes-router',
+    'Codex × Hermes',
+    ['Codex ×', 'Hermes'],
+    'Authority-aware local inference offload for Codex.',
+    'cli',
+    '/assets/previews/codex-hermes-poster.webp',
+    '#020b17',
+  ],
+  [
+    'jpm-mendez',
+    'GitHub Profile',
+    ['GitHub', 'Profile'],
+    'Documentation linking my public work.',
+    'documentation',
+    '/assets/previews/profile-poster.webp',
+    '#08111f',
+  ],
+] as const
+
+const catalogue: Project[] = content.map(
+  ([name, title, lines, description, kind, mediaPath, background]) => {
+    const repo = snapshot.repositories.find((item) => item.name === name)
+    if (!repo)
+      throw new Error(
+        `Public catalogue entry is absent from the verified snapshot: ${name}`,
+      )
+    return {
+      id: String(repo.id),
+      fullName: repo.full_name,
+      title,
+      titleLines: [...lines],
+      description,
+      kind,
+      presentation:
+        name === 'portfolio'
+          ? 'gravity'
+          : name === 'jpm-mendez'
+            ? 'activity'
+            : 'media',
+      previewMotion: false,
+      accent: order.find((item) => item.id === String(repo.id))!.accent,
+      publishedRevision: repo.observed_head ?? '',
+      capturedSourceRevision: repo.observed_head ?? '',
+      repository: repo.html_url,
+      action: {
+        kind: 'link',
+        label: 'View resource',
+        href: name === 'jpm-mendez' ? 'https://github.com/jpm-mendez' : repo.html_url,
+      },
+      image: withBase(mediaPath),
+      portrait: withBase(mediaPath),
+      video: '',
+      mp4: '',
+      portraitVideo: '',
+      portraitMp4: '',
+      gif: '',
+      portraitGif: '',
+      background,
+    }
+  },
+)
+
+export const projects: Project[] = order.map((item) => {
+  const project = catalogue.find(
+    (entry) => entry.id === item.id && entry.fullName === item.full_name,
+  )
+  if (!project)
+    throw new Error(`Project order has an unknown identity: ${item.full_name}`)
+  return project
+})
+
+if (
+  projects.length !== snapshot.repositories.length ||
+  new Set(projects.map((p) => p.id)).size !== projects.length
+)
+  throw new Error(
+    'Every catalogue repository must have exactly one factual project and real media',
+  )
