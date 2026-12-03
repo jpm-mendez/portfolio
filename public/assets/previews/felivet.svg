@@ -9,7 +9,7 @@
 
   <rect x="0" y="0" width="846" height="476" fill="#161616"/>
 
-  <g class="fade" transform="translate(423 238) scale(1.18) translate(-422 -155)">
+  <g class="fade" transform="translate(423 238) scale(1.0) translate(-422 -155)">
     <!-- magnifier -->
     <circle cx="200" cy="150" r="46" fill="none" stroke="#a78bfa" stroke-width="5"/>
     <line x1="233" y1="183" x2="252" y2="202" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
