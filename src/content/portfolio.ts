@@ -1,4 +1,4 @@
 export const contact = {
-  email: 'mani.maramimilani@uleth.ca',
-  github: 'https://github.com/Denoax',
+  email: 'jmmendez@ccc.edu.ph',
+  github: 'https://github.com/jpm-mendez',
 }

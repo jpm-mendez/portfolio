@@ -46,18 +46,15 @@ export function InfoPanel({
             sizes="160px"
             width="160"
             height="160"
-            alt="User-selected luminous line character over a city"
+            alt="John Paulo Mendez portfolio avatar"
           />
           <h2 id="info-title">
             John Paulo
             <br />
             Mendez.
           </h2>
-          <p>
-            I’m a dual major in Mathematics and Computer Science, and a
-            developer for the Government of Canada.
-          </p>
-          <p className="info-location">Lethbridge, Canada</p>
+          <p>3rd Year Computer Science from Philippines</p>
+          <p className="info-location">Philippines</p>
           <div className="info-links">
             <a href={`mailto:${contact.email}`}>Email ↗</a>
             <a href={contact.github} target="_blank" rel="noreferrer">
