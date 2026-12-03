@@ -30,6 +30,7 @@ import { lowerQuality, selectQuality } from '../core/quality'
 import { narrative } from '../core/narrative'
 import { hubReducer, parseHubRoute } from '../core/hubState'
 import type { HubState } from '../core/hubState'
+import { stripBase, withBase } from '../core/baseUrl'
 import { ExperienceCanvas } from '../experience/ExperienceCanvas'
 import { PelagicCaseStudy } from './PelagicCaseStudy'
 import { pelagic } from '../content/destinations'
@@ -296,10 +297,10 @@ function Home({ route }: { route: string }) {
     // Old bookmarks return to the project reel; they can never mount the
     // retired galaxy/descent or automatically send a visitor elsewhere.
     if (['#earth', '#pelagic', '#work'].includes(url.hash)) {
-      routeRef.current = '/#worlds'
+      routeRef.current = withBase('#worlds')
       dispatch({ type: 'hub' })
       window.scrollTo(0, 0)
-      navigate('/#worlds', true, history.state)
+      navigate(withBase('#worlds'), true, history.state)
       return
     }
     if (route === routeRef.current) return
@@ -437,14 +438,14 @@ function Home({ route }: { route: string }) {
           }}
         >
           <img
-            src="/assets/profile/profile-v12-48.png"
-            srcSet="/assets/profile/profile-v12-48.png 48w, /assets/profile/profile-v12-128.png 128w"
+            src={withBase('assets/profile/profile-v12-48.png')}
+            srcSet={`${withBase('assets/profile/profile-v12-48.png')} 48w, ${withBase('assets/profile/profile-v12-128.png')} 128w`}
             sizes="(max-width:719px) 32px, 40px"
             width="40"
             height="40"
             alt=""
           />
-          <span className="hub-brand-label">Mani Marami Milani</span>
+          <span className="hub-brand-label">John Paulo Mendez</span>
         </button>
         <button
           type="button"
@@ -703,7 +704,7 @@ export function App() {
         window.removeEventListener(event, change)
     }
   }, [])
-  const path = route.split('#')[0].replace(/\/$/, '')
+  const path = stripBase(route.split('#')[0]).replace(/\/$/, '')
   if (path === '/work/pelagic')
     return (
       <ThemedDocument>

@@ -1,6 +1,7 @@
 import { NoRepeatBag } from './NoRepeatBag'
 import { audioBank } from './audioBank'
 import { INTRO_HOLD_SECONDS } from '../core/introMotion'
+import { withBase } from '../core/baseUrl'
 export type SoundCue =
   | 'activate'
   | 'toggle'
@@ -30,15 +31,17 @@ const names: readonly string[] = [
   snapName,
 ]
 const urlFor = (name: string) =>
-  name === chargeName
-    ? '/assets/audio/intro-charge/stretch-6843e99c0f99.wav'
-    : name === snapName
-      ? '/assets/audio/intro-charge/snap-1959ad4e2caf.wav'
-    : name.startsWith('v22-')
-    ? `/assets/audio/v22/${name.slice(4)}.wav`
-    : name.startsWith('v18-')
-      ? `/assets/audio/v18/${name.slice(4)}.wav`
-      : `/assets/audio/${legacy.includes(name) ? 'v13' : 'v16'}/${name}.wav`
+  withBase(
+    name === chargeName
+      ? 'assets/audio/intro-charge/stretch-6843e99c0f99.wav'
+      : name === snapName
+        ? 'assets/audio/intro-charge/snap-1959ad4e2caf.wav'
+        : name.startsWith('v22-')
+          ? `assets/audio/v22/${name.slice(4)}.wav`
+          : name.startsWith('v18-')
+            ? `assets/audio/v18/${name.slice(4)}.wav`
+            : `assets/audio/${legacy.includes(name) ? 'v13' : 'v16'}/${name}.wav`,
+  )
 // Conservative role gains reserve measured peak headroom for four SFX voices
 // plus both existing crossfaded beds and one quiet charge. Natural sample rates.
 const roleGain = {

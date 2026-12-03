@@ -833,6 +833,11 @@ html:has(.selection-hub) {
 .menu-project button {
   pointer-events: auto;
 }
+.menu-project[data-current='true'] :is(h1, .menu-description) {
+  pointer-events: auto;
+  cursor: text;
+  user-select: text;
+}
 .menu-project h1.menu-title--two {
   font-size: clamp(100px, 14.5vh, 175px);
   line-height: 0.92;

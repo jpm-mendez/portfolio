@@ -447,6 +447,13 @@ html {
 .menu-projected-target:has(.gravity-letters, .profile-activity) {
   background: var(--field-base);
 }
+.menu-native-panel[data-current='true']:has(.profile-activity) {
+  cursor: pointer;
+}
+.menu-native-panel[data-current='true'] .profile-activity :is(h2, h3, p, span, small) {
+  cursor: text;
+  user-select: text;
+}
 :root {
   --field-base: #eceff2;
   --activity-zero: #d7dce0;

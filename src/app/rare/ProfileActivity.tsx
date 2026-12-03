@@ -10,6 +10,7 @@ import {
   loadActivity,
 } from '../../core/githubActivity'
 import type { ActivityData, Contribution } from '../../core/githubActivity'
+import { withBase } from '../../core/baseUrl'
 const formatter = new Intl.DateTimeFormat('en-CA', {
   month: 'short',
   day: 'numeric',
@@ -112,7 +113,7 @@ export function ProfileActivity({
         {profile && (
           <img
             className="github-avatar"
-            src={`/assets/activity/${profile.avatar_local}`}
+            src={withBase(`assets/activity/${profile.avatar_local}`)}
             width="40"
             height="40"
             alt={`${profile.name ?? profile.login}'s public GitHub avatar`}
@@ -120,10 +121,10 @@ export function ProfileActivity({
         )}
         <div className="github-identity">
           <h2>
-            {profile?.name ?? '@Denoax'} <span>@Denoax</span>
+            {profile?.name ?? '@jpm-mendez'} <span>@jpm-mendez</span>
           </h2>
           {profile?.bio && <p>{profile.bio}</p>}
-          <a href="https://github.com/Denoax" onClick={onProfile}>
+          <a href={profile?.html_url ?? 'https://github.com/jpm-mendez'} onClick={onProfile}>
             Open GitHub profile ↗
           </a>
           {data.profileState !== 'verified-current' && (

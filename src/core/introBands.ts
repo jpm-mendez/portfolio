@@ -1,11 +1,11 @@
 // One scale lattice owns the lettering; whitespace keeps its angular slots.
 // Physical roles repeat after a complete period; travel itself remains unbounded.
-export const INTRO_PHRASE = 'MANI MARAMI MILANI SELECT A PROJECT '
+export const INTRO_PHRASE = 'JOHN PAULO MENDEZ SELECT A PROJECT '
 export const INTRO_GLYPHS = [...new Set(Array.from(INTRO_PHRASE))]
 export const INTRO_MOTIFS = 2
 export const INTRO_GLYPHS_PER_BAND = Array.from(INTRO_PHRASE).length * INTRO_MOTIFS
 export const INTRO_LOG_GAP = 0.25
-export const INTRO_ATLAS = Object.freeze({ columns: 4, rows: 4, cell: 256, fontPx: 192 })
+export const INTRO_ATLAS = Object.freeze({ columns: 5, rows: 4, cell: 256, fontPx: 192 })
 export const INTRO_SECTION = Object.freeze({
   minCount: 16, minInkCss: 3, fullInkCss: 5, recyclePadding: 0.08, outerFadeOctaves: 0.75,
   initialLog: -4, spinBase: 0.010, spinStep: 0.001,

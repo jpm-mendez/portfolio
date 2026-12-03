@@ -7,7 +7,7 @@ const demo = 'https://denoax.github.io/pelagic-jellyfish-webgl/'
 export function PelagicCaseStudy() {
   useEffect(() => {
     const previousTitle = document.title
-    document.title = 'Pelagic — Project case study | Mani Marami Milani'
+    document.title = 'Pelagic — Project case study | John Paulo Mendez'
     return () => {
       document.title = previousTitle
     }
@@ -20,7 +20,7 @@ export function PelagicCaseStudy() {
       </a>
       <header className="case-header">
         <a href="/" className="case-header__name">
-          MANI MARAMI MILANI
+          JOHN PAULO MENDEZ
         </a>
         <a href="/#worlds" className="case-header__back">
           ← WORLDS
@@ -79,7 +79,7 @@ export function PelagicCaseStudy() {
               </div>
               <div>
                 <span>ROLE</span>
-                <strong>Independent project by Mani Marami Milani</strong>
+                <strong>Independent project by John Paulo Mendez</strong>
               </div>
             </div>
 
@@ -173,7 +173,7 @@ export function PelagicCaseStudy() {
       </main>
       <footer className="case-footer">
         <a href="/#worlds">← Return to worlds</a>
-        <span>MANI MARAMI MILANI / 2026</span>
+        <span>JOHN PAULO MENDEZ / 2026</span>
       </footer>
     </div>
   )

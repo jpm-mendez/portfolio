@@ -7,7 +7,7 @@ export function Credits() {
       <main>
         <h1>Credits</h1>
         <p>
-          Typography, interaction choreography, and portfolio: Mani Marami Milani.
+          Typography, interaction choreography, and portfolio: John Paulo Mendez.
         </p>
         <h2>Interaction audio and motion</h2>
         <p>
@@ -120,7 +120,7 @@ export function Credits() {
           and soundtrack are research only.
         </p>
         <p>
-          Buddy: independent vector/material implementation from Mani's supplied
+          Buddy: independent vector/material implementation from John Paulo Mendez's supplied
           silent reference; its creator remains unconfirmed. The light palette
           and input bindings are adaptations. New press/hover recordings by{' '}
           <a href="https://kenney.nl/assets/interface-sounds">Kenney</a> and
@@ -177,7 +177,7 @@ export function Credits() {
         </p>
         <h2>Paseo Kona</h2>
         <p>
-          Kona theme and desktop integration: Mani Marami Milani. Community fork of{' '}
+          Kona theme and desktop integration: John Paulo Mendez. Community fork of{' '}
           <a href="https://github.com/getpaseo/paseo">getpaseo/paseo</a>; the upstream
           agent workspace remains credited under its Apache 2.0 licence.{' '}
           <a href="https://github.com/Denoax/paseo-kona/tree/kona">Theme source and credits</a>.
@@ -236,7 +236,7 @@ export function Credits() {
           original code.
         </p>
         <p>
-          Profile collage selected and supplied by Mani. Konatachan Desktop uses
+          Profile collage selected and supplied by John Paulo Mendez. Konatachan Desktop uses
           genuine published Kona V3 UI footage, revision e1e8ad65, 960×540
           at 30fps. This is an unofficial fan desktop; Konata Izumi/Lucky Star
           character artwork belongs to its rights holders and is not relicensed
@@ -271,7 +271,7 @@ export function Credits() {
           <a href="https://andersonmancini.dev/">
             Anderson Mancini — andersonmancini.dev
           </a>
-          . Independently implemented for Mani Marami Milani; Pelagic artwork
+          . Independently implemented for John Paulo Mendez; Pelagic artwork
           and experience remain original.
         </p>
         <p>

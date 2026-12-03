@@ -1,5 +1,6 @@
 import { descentProgress } from './descent'
 import { clamp } from './math'
+import { stripBase } from './baseUrl'
 
 // Legacy exports serve the retained, unmounted journey source only.
 export const EARTH_HOLD = descentProgress(0.4)
@@ -41,7 +42,8 @@ export function parseHubRoute(
   path: string,
   hash: string,
 ): 'hub' | 'removed' {
-  if (path !== '/' && path !== '') return 'removed'
+  const cleanPath = stripBase(path)
+  if (cleanPath !== '/' && cleanPath !== '') return 'removed'
   return !hash || ['#worlds', '#opening', '#earth', '#pelagic', '#work'].includes(hash)
     ? 'hub'
     : 'removed'

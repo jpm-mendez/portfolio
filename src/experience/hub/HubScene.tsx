@@ -115,6 +115,8 @@ export function HubScene({
   const hoverDamper = useRef(new CriticalDamper(1))
   const theme = useRef(new THREE.Color(menuViews[0].accent))
   const activeClock = useRef(false)
+  const svgHostRef = useRef<HTMLDivElement | null>(null)
+  const lastSvgTick = useRef(0)
   const resources = useMemo(() => {
     const geometry = mediaGeometry()
     const materials = menuViews.map(
@@ -231,6 +233,22 @@ export function HubScene({
       () => presentation.current.intro,
     )
     const loader = new THREE.TextureLoader()
+    const svgHost = document.createElement('div')
+    svgHost.setAttribute('aria-hidden', 'true')
+    Object.assign(svgHost.style, {
+      position: 'fixed',
+      left: '0',
+      top: '0',
+      width: '1px',
+      height: '1px',
+      overflow: 'hidden',
+      opacity: '0.002',
+      pointerEvents: 'none',
+      zIndex: '-1',
+      display: 'none',
+    })
+    document.body.appendChild(svgHost)
+    svgHostRef.current = svgHost
     requests.current.clear()
     failedPosters.current.clear()
     loadPoster.current = (path) => {
@@ -254,6 +272,14 @@ export function HubScene({
           if (!alive) {
             texture.dispose()
             return
+          }
+          if (path.endsWith('mikuboard.svg') && texture.image instanceof HTMLImageElement) {
+            const img = texture.image
+            img.style.width = `${img.naturalWidth || 1280}px`
+            img.style.height = `${img.naturalHeight || 720}px`
+            img.style.maxWidth = 'none'
+            img.style.display = 'block'
+            svgHost.appendChild(img)
           }
           texture.colorSpace = THREE.SRGBColorSpace
           texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
@@ -343,6 +369,8 @@ export function HubScene({
       delete diagnostics.__hoverSmoke
       disconnectIntro()
       loaded.current = false
+      svgHost.remove()
+      svgHostRef.current = null
       const dispose = () => {
         textures.forEach((texture) => texture.dispose())
         textures.clear()
@@ -438,6 +466,10 @@ export function HubScene({
         previewTexture.current = { video, texture }
       }
     }
+    const nowMs = performance.now()
+    const svgDue = nowMs - lastSvgTick.current >= 42
+    if (svgDue) lastSvgTick.current = nowMs
+    let svgActive = false
     for (let i = 0; i < menuViews.length; i++) {
       const group = groups.current[i]
       if (!group) continue
@@ -493,6 +525,20 @@ export function HubScene({
       }
       material.uniforms.uSize.value.set(panelWidth, panelHeight)
       const distance = Math.abs(i - menu.rendered * (menuViews.length - 1))
+      if (
+        !isVideo &&
+        texture &&
+        !menu.reduced &&
+        !menu.intro.active &&
+        clockRunning &&
+        i === selected &&
+        menu.hovered &&
+        path.endsWith('mikuboard.svg') &&
+        distance < 0.5
+      ) {
+        svgActive = true
+        if (svgDue) texture.needsUpdate = true
+      }
       material.uniforms.uDistance.value = distance
       material.uniforms.uOpacity.value =
         loaded.current && texture && view.presentation === 'media'
@@ -508,6 +554,9 @@ export function HubScene({
       material.uniforms.uTime.value = menu.reduced ? 0 : menu.clock
       material.uniforms.uBrightness.value =
         preferences.current.settings.displayBrightness / 100
+    }
+    if (svgHostRef.current) {
+      svgHostRef.current.style.display = svgActive ? 'block' : 'none'
     }
     const targets = [...menu.nativeTargets.entries()]
     if (menu.mediaTarget && menuViews[selected].presentation === 'media')

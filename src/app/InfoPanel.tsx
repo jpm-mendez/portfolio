@@ -4,6 +4,7 @@ import { useNonmodalDialog } from '../hooks/useNonmodalDialog'
 import { useGlassDialogMotion } from '../hooks/useGlassDialogMotion'
 import { useRef } from 'react'
 import { contact } from '../content/portfolio'
+import { withBase } from '../core/baseUrl'
 export function InfoPanel({
   open,
   onClose,
@@ -40,17 +41,17 @@ export function InfoPanel({
         <div className="info-body">
           <img
             className="about-avatar"
-            src="/assets/profile/profile-v12-192.png"
-            srcSet="/assets/profile/profile-v12-192.png 192w, /assets/profile/profile-v12-512.png 512w"
+            src={withBase('assets/profile/profile-v12-192.png')}
+            srcSet={`${withBase('assets/profile/profile-v12-192.png')} 192w, ${withBase('assets/profile/profile-v12-512.png')} 512w`}
             sizes="160px"
             width="160"
             height="160"
             alt="User-selected luminous line character over a city"
           />
           <h2 id="info-title">
-            Mani Marami
+            John Paulo
             <br />
-            Milani.
+            Mendez.
           </h2>
           <p>
             I’m a dual major in Mathematics and Computer Science, and a
@@ -62,7 +63,7 @@ export function InfoPanel({
             <a href={contact.github} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
-            <a href="/credits">Credits ↗</a>
+            <a href={withBase('credits')}>Credits ↗</a>
           </div>
           {onReplay && (
             <button type="button" className="hub-text" onClick={onReplay}>

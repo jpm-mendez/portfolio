@@ -1,12 +1,13 @@
 import savedCalendar from '../content/activityCalendar.json'
 import savedProfile from '../content/githubProfile.json'
+import { withBase } from './baseUrl'
 export interface Contribution {
   date: string
   count: number
   level: 0 | 1 | 2 | 3 | 4
 }
 export interface ActivityCalendar {
-  username: 'Denoax'
+  username: 'jpm-mendez'
   fetched_at_utc: string
   source_url: string
   range_start: string
@@ -15,11 +16,11 @@ export interface ActivityCalendar {
   contributions: Contribution[]
 }
 export interface GithubProfile {
-  login: 'Denoax'
-  id: 56500734
+  login: 'jpm-mendez'
+  id: 229556271
   name: string | null
   bio: string | null
-  html_url: 'https://github.com/Denoax'
+  html_url: 'https://github.com/jpm-mendez'
   avatar_url: string
   avatar_local: string
   public_repos: number
@@ -64,7 +65,7 @@ export function validateCalendar(
     start = dateKey(r.range_start),
     end = dateKey(r.range_end)
   if (
-    r.username !== 'Denoax' ||
+    r.username !== 'jpm-mendez' ||
     end > today ||
     start > end ||
     !Array.isArray(r.contributions) ||
@@ -73,7 +74,7 @@ export function validateCalendar(
     Date.parse(r.fetched_at_utc) > Date.now() ||
     typeof r.source_url !== 'string' ||
     new URL(r.source_url).origin !== 'https://github.com' ||
-    new URL(r.source_url).pathname !== '/users/Denoax/contributions'
+    new URL(r.source_url).pathname !== '/users/jpm-mendez/contributions'
   )
     throw Error('Calendar identity/range/source is invalid')
   let sum = 0
@@ -106,7 +107,7 @@ export function validateCalendar(
   )
     throw Error('Calendar range or total disagrees with its days')
   return {
-    username: 'Denoax',
+    username: 'jpm-mendez',
     fetched_at_utc: r.fetched_at_utc,
     source_url: r.source_url,
     range_start: start,
@@ -118,10 +119,10 @@ export function validateCalendar(
 export function validateProfile(value: unknown): GithubProfile {
   const r = record(value)
   if (
-    r.login !== 'Denoax' ||
-    r.id !== 56500734 ||
-    r.html_url !== 'https://github.com/Denoax' ||
-    r.source_url !== 'https://api.github.com/users/Denoax'
+    r.login !== 'jpm-mendez' ||
+    r.id !== 229556271 ||
+    r.html_url !== 'https://github.com/jpm-mendez' ||
+    r.source_url !== 'https://api.github.com/users/jpm-mendez'
   )
     throw Error('Public profile identity/source is invalid')
   if (
@@ -150,9 +151,9 @@ export function validateProfile(value: unknown): GithubProfile {
     )
       throw Error('Public profile counts are invalid')
   return {
-    login: 'Denoax',
-    id: 56500734,
-    html_url: 'https://github.com/Denoax',
+    login: 'jpm-mendez',
+    id: 229556271,
+    html_url: 'https://github.com/jpm-mendez',
     name: r.name as string | null,
     bio: r.bio as string | null,
     avatar_url: r.avatar_url,
@@ -211,10 +212,10 @@ export async function loadActivity(signal: AbortSignal): Promise<ActivityData> {
     return response.json() as Promise<unknown>
   }
   const results = await Promise.allSettled([
-    fetchData('/assets/activity/calendar.json').then((v) =>
+    fetchData(withBase('assets/activity/calendar.json')).then((v) =>
       validateCalendar(v),
     ),
-    fetchData('/assets/activity/profile.json').then(validateProfile),
+    fetchData(withBase('assets/activity/profile.json')).then(validateProfile),
   ])
   if (signal.aborted)
     throw new DOMException('Profile request cancelled', 'AbortError')

@@ -382,7 +382,7 @@ export function IdentityIntro({
                   height: `${200 * 2 ** (((((Math.log2(0.08 + i * 0.04) + staticZoom + 5) % 6) + 6) % 6) - 5)}vmin`,
                 }}
               >
-                MANI · SELECT A PROJECT
+                JOHN PAULO MENDEZ · SELECT A PROJECT
               </span>
             ))}
           </div>

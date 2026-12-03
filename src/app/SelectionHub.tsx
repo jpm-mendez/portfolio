@@ -682,7 +682,26 @@ export function SelectionHub({
                     data-current={current}
                     data-smoke-target={current ? 'media' : undefined}
                     inert={!active || hidden || !current}
+                    onPointerDown={(event) => {
+                      if (native.presentation !== 'activity' || !current) return
+                      gesture.current = {
+                        x: event.clientX,
+                        y: event.clientY,
+                        dragged: false,
+                        project: native,
+                      }
+                    }}
                     onPointerMove={(event) => {
+                      if (
+                        native.presentation === 'activity' &&
+                        current &&
+                        event.buttons &&
+                        Math.hypot(
+                          event.clientX - gesture.current.x,
+                          event.clientY - gesture.current.y,
+                        ) > 8
+                      )
+                        gesture.current.dragged = true
                       if (current && event.pointerType === 'mouse') {
                         pointer.current = { x: event.clientX, y: event.clientY }
                         hover(event.clientX, event.clientY)
@@ -691,6 +710,24 @@ export function SelectionHub({
                     onPointerLeave={() => {
                       pointer.current = { x: NaN, y: NaN }
                       presentation.current.hovered = false
+                    }}
+                    onClick={(event) => {
+                      if (
+                        native.presentation !== 'activity' ||
+                        !current ||
+                        !active ||
+                        event.button !== 0 ||
+                        event.ctrlKey ||
+                        event.metaKey ||
+                        event.shiftKey ||
+                        event.altKey ||
+                        gesture.current.dragged ||
+                        event.detail === 0 ||
+                        Boolean(window.getSelection()?.toString())
+                      )
+                        return
+                      event.preventDefault()
+                      onResource(native)
                     }}
                   >
                     {native.presentation === 'gravity' ? (
@@ -722,6 +759,7 @@ export function SelectionHub({
                           )
                             return
                           event.preventDefault()
+                          event.stopPropagation()
                           onResource(native)
                         }}
                       />

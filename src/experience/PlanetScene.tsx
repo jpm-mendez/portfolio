@@ -5,6 +5,7 @@ import type { QualityProfile } from '../core/quality'
 import { narrative } from '../core/narrative'
 import { type WorldId } from '../core/journey'
 import { SUN_DIRECTION } from '../core/ocean'
+import { withBase } from '../core/baseUrl'
 
 const vertex = `varying vec3 vNormal,vWorld,vLocal;varying highp vec2 vUv;
 void main(){vUv=uv;vLocal=position;vNormal=normalize(mat3(modelMatrix)*normal);vec4 world=modelMatrix*vec4(position,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}`
@@ -149,8 +150,8 @@ export function PlanetScene({
         )
       })
     Promise.allSettled([
-      load('/assets/worlds/earth.webp'),
-      load('/assets/worlds/clouds.webp', THREE.NoColorSpace),
+      load(withBase('assets/worlds/earth.webp')),
+      load(withBase('assets/worlds/clouds.webp'), THREE.NoColorSpace),
     ]).then((results) => {
       if (retired) return
       if (results[0].status === 'fulfilled') {
