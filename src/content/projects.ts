@@ -53,7 +53,7 @@ const content = [
     ['Hermes', 'Workspace'],
     'Local conversations, persistent projects and explicit boundaries.',
     'web',
-    '/assets/previews/hermes-workspace-card.svg?v=3',
+    '/assets/previews/hermes-workspace-card.svg?v=4',
     '#d8dad5',
   ],
   [
