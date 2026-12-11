@@ -72,7 +72,7 @@ const content = [
     'Authority-aware local inference offload for Codex.',
     'cli',
     '/assets/previews/codex-hermes-card.svg',
-    '#fefefe',
+    '#eaece8',
   ],
   [
     'jpm-mendez',
