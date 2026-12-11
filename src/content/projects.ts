@@ -53,8 +53,8 @@ const content = [
     ['Hermes', 'Workspace'],
     'Local conversations, persistent projects and explicit boundaries.',
     'web',
-    '/assets/previews/hermes-workspace-v2751-poster.webp',
-    '#08111f',
+    '/assets/previews/hermes-local-model-banner.png',
+    '#000000',
   ],
   [
     'Felivet',
@@ -71,8 +71,8 @@ const content = [
     ['Codex ×', 'Hermes'],
     'Authority-aware local inference offload for Codex.',
     'cli',
-    '/assets/previews/codex-hermes-poster.webp',
-    '#020b17',
+    '/assets/previews/codex-hermes-static-banner.webp',
+    '#000000',
   ],
   [
     'jpm-mendez',
