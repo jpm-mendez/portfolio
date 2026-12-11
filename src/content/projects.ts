@@ -53,8 +53,8 @@ const content = [
     ['Hermes', 'Workspace'],
     'Local conversations, persistent projects and explicit boundaries.',
     'web',
-    '/assets/previews/hermes-local-model-banner.png',
-    '#000000',
+    '/assets/previews/hermes-workspace-card.svg',
+    '#eaece8',
   ],
   [
     'Felivet',
@@ -63,7 +63,7 @@ const content = [
     'On-device feline skin screening with YOLOv11 and clinical triage.',
     'web',
     '/assets/previews/felivet.svg',
-    '#08111f',
+    '#161616',
   ],
   [
     'codex-hermes-router',
@@ -71,8 +71,8 @@ const content = [
     ['Codex ×', 'Hermes'],
     'Authority-aware local inference offload for Codex.',
     'cli',
-    '/assets/previews/codex-hermes-static-banner.webp',
-    '#000000',
+    '/assets/previews/codex-hermes-card.svg',
+    '#fefefe',
   ],
   [
     'jpm-mendez',
