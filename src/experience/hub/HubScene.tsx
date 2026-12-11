@@ -281,7 +281,9 @@ export function HubScene({
           }
           if (path.endsWith('.svg') && texture.image instanceof HTMLImageElement) {
             const img = texture.image
-            const width = Math.max(img.naturalWidth || 0, 1100)
+            const width = path.includes('mikuboard.svg')
+              ? 960
+              : Math.max(img.naturalWidth || 0, 1100)
             const height = img.naturalWidth
               ? Math.round(width * (img.naturalHeight / img.naturalWidth))
               : 260
@@ -490,7 +492,7 @@ export function HubScene({
       }
     }
     const nowMs = performance.now()
-    const svgDue = nowMs - lastSvgTick.current >= 42
+    const svgDue = nowMs - lastSvgTick.current >= 75
     if (svgDue) lastSvgTick.current = nowMs
     let svgActive = false
     for (let i = 0; i < menuViews.length; i++) {
@@ -556,7 +558,6 @@ export function HubScene({
         clockRunning &&
         i === selected &&
         path.includes('mikuboard.svg') &&
-        menu.hovered &&
         distance < 0.5
       ) {
         svgActive = true
