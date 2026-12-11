@@ -44,7 +44,7 @@ const content = [
     ['MikuBoard'],
     'Real-time RVC v2 voice conversion, hotkey soundboard, and virtual mic routing.',
     'desktop',
-    '/assets/previews/mikuboard.svg?v=3',
+    '/assets/previews/mikuboard.svg?v=4',
     '#fefefe',
   ],
   [
