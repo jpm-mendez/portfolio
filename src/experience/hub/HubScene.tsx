@@ -295,7 +295,7 @@ export function HubScene({
               texture.needsUpdate = true
               svgRasters.current.set(texture, { img, canvas, ctx })
             }
-            if (path.endsWith('mikuboard.svg')) {
+            if (path.includes('mikuboard.svg')) {
               img.style.width = `${width}px`
               img.style.height = `${height}px`
               img.style.maxWidth = 'none'
@@ -555,7 +555,7 @@ export function HubScene({
         !menu.intro.active &&
         clockRunning &&
         i === selected &&
-        path.endsWith('mikuboard.svg') &&
+        path.includes('mikuboard.svg') &&
         menu.hovered &&
         distance < 0.5
       ) {
