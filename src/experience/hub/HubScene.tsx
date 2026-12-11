@@ -141,18 +141,20 @@ export function HubScene({
             uCss: { value: new THREE.Vector2(1, 1) },
             uViewport: { value: new THREE.Vector2(1, 1) },
             uTime: { value: 0 },
+            uFlash: { value: 0 },
             uDistance: { value: 0 },
             uHeader: { value: new THREE.Vector2() },
           },
           vertexShader:
             'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-          fragmentShader: `varying vec2 vUv;uniform sampler2D uImage;uniform float uAspect,uOpacity,uBrightness,uTime,uDistance;uniform vec2 uSize,uCss,uViewport,uHeader;uniform bool uVideo,uCustom;uniform vec3 uCustomColor;
+          fragmentShader: `varying vec2 vUv;uniform sampler2D uImage;uniform float uAspect,uOpacity,uBrightness,uTime,uDistance,uFlash;uniform vec2 uSize,uCss,uViewport,uHeader;uniform bool uVideo,uCustom;uniform vec3 uCustomColor;
         void main(){vec2 p=(vUv-.5)*uSize;vec2 q=abs(p)-(uSize*.5-vec2(.05));float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.05;float alpha=1.-smoothstep(-fwidth(d),fwidth(d),d);if(alpha<.01)discard;
         // Contain preserves every command line and the actual source aspect.
         vec2 uv=vUv;float aspect=uSize.x/uSize.y;if(aspect>uAspect)uv.x=(uv.x-.5)*aspect/uAspect+.5;else uv.y=(uv.y-.5)*uAspect/aspect+.5;
         bool matte=any(lessThan(uv,vec2(-0.003))) || any(greaterThan(uv,vec2(1.003)));
         vec3 sampled=uCustom?uCustomColor:matte?vec3(.006,.008,.012):texture2D(uImage,clamp(uv,vec2(0.),vec2(1.))).rgb;
         if(uVideo&&!matte&&!uCustom)sampled=mix(pow(sampled*.9478672986+.0521327014,vec3(2.4)),sampled*.0773993808,lessThanEqual(sampled,vec3(.04045)));
+        if(uFlash>.5&&!matte&&!uCustom){float cy=fract(uTime*.35);float d=abs(uv.x-(-0.15+(cy/.45)*1.30));float ink=clamp((.80-dot(sampled,vec3(.333)))*2.5,0.,1.);sampled+=vec3(.45,.82,1.)*smoothstep(.09,0.,d)*ink*step(cy,.45);}
         float scan=.985+.015*cos(vUv.y*uCss.y*3.14159265);
         float vignette=1.-.04*pow(length((vUv-.5)*1.4142),3.);
         float grain=(fract(sin(dot(floor(vUv*uCss),vec2(12.9898,78.233))+floor(uTime*12.))*43758.5453)-.5)*.002;
@@ -295,7 +297,7 @@ export function HubScene({
               texture.needsUpdate = true
               svgRasters.current.set(texture, { img, canvas, ctx })
             }
-            if (path.includes('mikuboard.svg') || path.includes('codex-hermes-card.svg')) {
+            if (path.endsWith('mikuboard.svg')) {
               img.style.width = `${width}px`
               img.style.height = `${height}px`
               img.style.maxWidth = 'none'
@@ -540,6 +542,7 @@ export function HubScene({
         .copy(darkField)
         .lerp(lightField, displayedThemeMix())
       material.uniforms.uVideo.value = isVideo
+      material.uniforms.uFlash.value = path.includes('codex-hermes-card.svg') ? 1 : 0
       if (texture && material.uniforms.uImage.value !== texture) {
         material.uniforms.uImage.value = texture
         material.uniforms.uAspect.value =
@@ -555,8 +558,8 @@ export function HubScene({
         !menu.intro.active &&
         clockRunning &&
         i === selected &&
-        ((path.includes('mikuboard.svg') && menu.hovered) ||
-          path.includes('codex-hermes-card.svg')) &&
+        path.endsWith('mikuboard.svg') &&
+        menu.hovered &&
         distance < 0.5
       ) {
         svgActive = true
