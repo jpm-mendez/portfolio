@@ -71,7 +71,7 @@ const content = [
     ['Codex ×', 'Hermes'],
     'Authority-aware local inference offload for Codex.',
     'cli',
-    '/assets/previews/codex-hermes-card.svg?v=3',
+    '/assets/previews/codex-hermes-card.svg?v=4',
     '#d8dad5',
   ],
   [
