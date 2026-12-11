@@ -243,12 +243,12 @@ export function HubScene({
     svgHost.setAttribute('aria-hidden', 'true')
     Object.assign(svgHost.style, {
       position: 'fixed',
-      left: '0',
+      left: '-9999px',
       top: '0',
-      width: '1px',
-      height: '1px',
+      width: '1280px',
+      height: '720px',
       overflow: 'hidden',
-      opacity: '0.002',
+      opacity: '0.01',
       pointerEvents: 'none',
       zIndex: '-1',
       display: 'none',
@@ -281,9 +281,7 @@ export function HubScene({
           }
           if (path.endsWith('.svg') && texture.image instanceof HTMLImageElement) {
             const img = texture.image
-            const width = path.includes('mikuboard.svg')
-              ? 960
-              : Math.max(img.naturalWidth || 0, 1100)
+            const width = Math.max(img.naturalWidth || 0, 1100)
             const height = img.naturalWidth
               ? Math.round(width * (img.naturalHeight / img.naturalWidth))
               : 260
