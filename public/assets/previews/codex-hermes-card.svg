@@ -15,37 +15,38 @@
     </style>
 
     <linearGradient id="flash-grad" gradientUnits="userSpaceOnUse" x1="-320" y1="120" x2="-40" y2="232">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.75"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-      <animate attributeName="x1" values="-320;1080;1080" keyTimes="0;0.45;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="3.2s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="-40;1360;1360" keyTimes="0;0.45;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="3.2s" repeatCount="indefinite"/>
+      <stop offset="0%" stop-color="#111315"/>
+      <stop offset="32%" stop-color="#111315"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="68%" stop-color="#111315"/>
+      <stop offset="100%" stop-color="#111315"/>
+      <animate attributeName="x1" values="-320;1080;1080" keyTimes="0;0.45;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-40;1360;1360" keyTimes="0;0.45;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="3.0s" repeatCount="indefinite"/>
     </linearGradient>
 
-    <mask id="flash-mask">
-      <rect x="-150" y="0" width="1200" height="400" fill="#000"/>
-      <circle cx="176" cy="176" r="46" fill="none" stroke="#fff" stroke-width="6.5"/>
-      <path d="M155 161 L171 175 L155 189" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="178" y1="191" x2="198" y2="191" stroke="#fff" stroke-width="6.2" stroke-linecap="round"/>
-      <text x="250" y="201" class="cx-word" fill="#fff">Codex</text>
-      <text x="488" y="199" class="cx-cross" text-anchor="middle" fill="#fff">×</text>
-      <text x="530" y="201" class="cx-word" fill="#fff">Hermes</text>
-    </mask>
+    <linearGradient id="flash-cross" gradientUnits="userSpaceOnUse" x1="-320" y1="120" x2="-40" y2="232">
+      <stop offset="0%" stop-color="#6e737a"/>
+      <stop offset="32%" stop-color="#6e737a"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="68%" stop-color="#6e737a"/>
+      <stop offset="100%" stop-color="#6e737a"/>
+      <animate attributeName="x1" values="-320;1080;1080" keyTimes="0;0.45;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-40;1360;1360" keyTimes="0;0.45;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="3.0s" repeatCount="indefinite"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1280" height="720" fill="#eaece8"/>
+  <rect width="1280" height="720" fill="#d8dad5"/>
 
-  <!-- Slightly zoomed crisp vector mark centered in 1280x720 -->
   <g transform="translate(640 360) scale(1.42) translate(-455 -176)">
-    <circle cx="176" cy="176" r="46" fill="none" stroke="#111315" stroke-width="6.5"/>
-    <path d="M155 161 L171 175 L155 189" fill="none" stroke="#111315" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="178" y1="191" x2="198" y2="191" stroke="#111315" stroke-width="6.2" stroke-linecap="round"/>
-    <text x="250" y="201" class="cx-word" fill="#111315">Codex</text>
-    <text x="488" y="199" class="cx-cross" text-anchor="middle" fill="#8b9097">×</text>
-    <text x="530" y="201" class="cx-word" fill="#111315">Hermes</text>
-
-    <rect x="-100" y="80" width="1100" height="200" fill="url(#flash-grad)" mask="url(#flash-mask)"/>
+    <circle cx="176" cy="176" r="46" fill="none" stroke="url(#flash-grad)" stroke-width="6.5"/>
+    <path d="M155 161 L171 175 L155 189" fill="none" stroke="url(#flash-grad)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="178" y1="191" x2="198" y2="191" stroke="url(#flash-grad)" stroke-width="6.2" stroke-linecap="round"/>
+    <text x="250" y="201" class="cx-word" fill="url(#flash-grad)">Codex</text>
+    <text x="488" y="199" class="cx-cross" text-anchor="middle" fill="url(#flash-cross)">×</text>
+    <text x="530" y="201" class="cx-word" fill="url(#flash-grad)">Hermes</text>
   </g>
 </svg>

@@ -295,7 +295,7 @@ export function HubScene({
               texture.needsUpdate = true
               svgRasters.current.set(texture, { img, canvas, ctx })
             }
-            if (path.endsWith('mikuboard.svg') || path.endsWith('codex-hermes-card.svg')) {
+            if (path.includes('mikuboard.svg') || path.includes('codex-hermes-card.svg')) {
               img.style.width = `${width}px`
               img.style.height = `${height}px`
               img.style.maxWidth = 'none'
@@ -555,8 +555,8 @@ export function HubScene({
         !menu.intro.active &&
         clockRunning &&
         i === selected &&
-        menu.hovered &&
-        (path.endsWith('mikuboard.svg') || path.endsWith('codex-hermes-card.svg')) &&
+        ((path.includes('mikuboard.svg') && menu.hovered) ||
+          path.includes('codex-hermes-card.svg')) &&
         distance < 0.5
       ) {
         svgActive = true
