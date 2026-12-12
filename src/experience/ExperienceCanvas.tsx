@@ -119,7 +119,7 @@ export function ExperienceCanvas({
       <GraphicsBoundary onFailure={reportFailure}>
         <Canvas
           // Phones have 2-3x screens; the desktop caps make the cards blurry there.
-          dpr={isTouchDevice() ? [1, 2] : quality.dpr}
+          dpr={isTouchDevice() ? [1, 1.5] : quality.dpr}
           frameloop="always"
           camera={{ position: [0.2, 4.2, 13.5], fov: 41, near: 0.1, far: 140 }}
           gl={(defaults) => {

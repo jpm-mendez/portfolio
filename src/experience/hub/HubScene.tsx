@@ -79,18 +79,8 @@ export function HubScene({
   const paintedSize = useRef('')
   const needsRepaint = useRef(false)
   const media = useRef(new Map<string, THREE.Texture>())
-  const svgRasters = useRef(
-    new Map<
-      THREE.Texture,
-      {
-        img: HTMLImageElement
-        canvas: HTMLCanvasElement
-        ctx: CanvasRenderingContext2D
-        frames?: HTMLImageElement[]
-        since: number | null
-        shown: number
-      }
-    >(),
+  const banners = useRef(
+    new Map<THREE.Texture, { frames: THREE.Texture[]; since: number | null }>(),
   )
   const previewTexture = useRef<{
     video: HTMLVideoElement
@@ -288,33 +278,26 @@ export function HubScene({
             texture.dispose()
             return
           }
-          if (path.includes('mikuboard.svg') && texture.image instanceof HTMLImageElement) {
-            const img = texture.image
-            const width = Math.max(img.naturalWidth || 0, 1100)
-            const height = img.naturalWidth
-              ? Math.round(width * (img.naturalHeight / img.naturalWidth))
-              : 260
-            const canvas = document.createElement('canvas')
-            canvas.width = width
-            canvas.height = height
-            const ctx = canvas.getContext('2d')
-            if (ctx) {
-              ctx.drawImage(img, 0, 0, width, height)
-              texture.image = canvas
-              texture.needsUpdate = true
-              svgRasters.current.set(texture, { img, canvas, ctx, since: null, shown: -1 })
-            }
-            void loadBannerFrames(path)
-              .then((frames) => {
-                const raster = svgRasters.current.get(texture)
-                if (raster) raster.frames = frames
-              })
-              .catch((error: unknown) => console.warn('Banner animation unavailable', error))
-          }
           texture.colorSpace = THREE.SRGBColorSpace
           texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
           gl.initTexture(texture)
           textures.set(path, texture)
+          if (path.includes('mikuboard.svg')) {
+            const banner = { frames: [] as THREE.Texture[], since: null }
+            banners.current.set(texture, banner)
+            void loadBannerFrames(path)
+              .then((stills) => {
+                if (!alive) return
+                banner.frames = stills.map((still) => {
+                  const frame = new THREE.CanvasTexture(still)
+                  frame.colorSpace = THREE.SRGBColorSpace
+                  frame.anisotropy = texture.anisotropy
+                  gl.initTexture(frame)
+                  return frame
+                })
+              })
+              .catch((error: unknown) => console.warn('Banner animation unavailable', error))
+          }
           needsRepaint.current = true
         })
         .catch((error: unknown) => {
@@ -400,7 +383,8 @@ export function HubScene({
       disconnectIntro()
       loaded.current = false
       const dispose = () => {
-        svgRasters.current.clear()
+        banners.current.forEach(({ frames }) => frames.forEach((frame) => frame.dispose()))
+        banners.current.clear()
         textures.forEach((texture) => texture.dispose())
         textures.clear()
         previewTexture.current?.texture.dispose()
@@ -552,30 +536,23 @@ export function HubScene({
       material.uniforms.uSize.value.set(panelWidth, panelHeight)
       const distance = Math.abs(i - menu.rendered * (menuViews.length - 1))
       // With a mouse the banner plays on hover; touch screens have none, so it just plays.
-      const raster = texture && svgRasters.current.get(texture)
-      if (raster && path.includes('mikuboard.svg')) {
+      const banner = texture && banners.current.get(texture)
+      if (banner) {
         const playing =
-          raster.frames &&
+          banner.frames.length === BANNER_FRAMES &&
           i === selected &&
           distance < 0.5 &&
           clockRunning &&
           !menu.intro.active &&
           (isTouchDevice() || (menu.hovered && menu.mediaTarget?.matches(':hover')))
-        if (!playing) raster.since = null
-        else raster.since ??= nowMs
-        const frame =
-          raster.since === null
-            ? -1
-            : Math.floor((nowMs - raster.since) / BANNER_FRAME_MS) % BANNER_FRAMES
-        if (frame !== raster.shown) {
-          raster.shown = frame
-          raster.ctx.clearRect(0, 0, raster.canvas.width, raster.canvas.height)
-          raster.ctx.drawImage(
-            frame < 0 ? raster.img : raster.frames![frame],
-            0, 0, raster.canvas.width, raster.canvas.height,
-          )
-          texture.needsUpdate = true
-        }
+        if (!playing) banner.since = null
+        else banner.since ??= nowMs
+        material.uniforms.uImage.value =
+          banner.since === null
+            ? texture
+            : banner.frames[
+                Math.floor((nowMs - banner.since) / BANNER_FRAME_MS) % BANNER_FRAMES
+              ]
       }
       // The Hermes window leans toward the mouse while the mouse is over it.
       const tilt = material.uniforms.uTilt.value as THREE.Vector2
@@ -642,7 +619,13 @@ export function HubScene({
         preferences.current.settings.displayBrightness / 100
     }
     const targets = [...menu.nativeTargets.entries()]
-    if (menu.mediaTarget && menuViews[selected].presentation === 'media')
+    // `selected` trails the scroll, so mediaTarget can already be the next
+    // native panel (the GitHub profile); never pose that one over this card.
+    if (
+      menu.mediaTarget &&
+      menuViews[selected].presentation === 'media' &&
+      !menu.mediaTarget.classList.contains('menu-native-panel')
+    )
       targets.push([menuViews[selected].id, menu.mediaTarget])
     for (const [id, target] of targets) {
       const index = menuViews.findIndex((view) => view.id === id)
