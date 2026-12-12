@@ -15,6 +15,7 @@ import { IntroWaves } from './IntroWaves'
 import { displayedThemeMix,themeInkMix,themeContour } from '../../core/theme'
 import { CriticalDamper } from '../../core/criticalDamper'
 import { GlassField } from './GlassField'
+import { WINDOW, WINDOW_TILT, windowTiltGLSL } from './windowTilt'
 import { BANNER_FRAMES, BANNER_FRAME_MS, loadBannerFrames } from './bannerFrames'
 import type { PreviewPlayback } from '../../core/previewPlayback'
 import { CursorTrail, trailOutputGLSL } from '../cursor/CursorTrail'
@@ -128,6 +129,16 @@ export function HubScene({
   const damper = useRef(new CriticalDamper(presentation.current.rendered))
   const hoverDamper = useRef(new CriticalDamper(1))
   const theme = useRef(new THREE.Color(menuViews[0].accent))
+  const mouse = useRef({ x: NaN, y: NaN })
+  const raycaster = useRef(new THREE.Raycaster())
+  const tiltTarget = useRef(new THREE.Vector2())
+  useEffect(() => {
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') mouse.current = { x: event.clientX, y: event.clientY }
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
+  }, [])
   const activeClock = useRef(false)
   const resources = useMemo(() => {
     const geometry = mediaGeometry()
@@ -149,16 +160,19 @@ export function HubScene({
             uTime: { value: 0 },
             uDistance: { value: 0 },
             uHeader: { value: new THREE.Vector2() },
+            uTilt: { value: new THREE.Vector2() },
           },
           vertexShader:
             'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
           fragmentShader: `varying vec2 vUv;uniform sampler2D uImage;uniform float uAspect,uOpacity,uBrightness,uTime,uDistance;uniform vec2 uSize,uCss,uViewport,uHeader;uniform bool uVideo,uCustom;uniform vec3 uCustomColor;
+        ${windowTiltGLSL}
         void main(){vec2 p=(vUv-.5)*uSize;vec2 q=abs(p)-(uSize*.5-vec2(.05));float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.05;float alpha=1.-smoothstep(-fwidth(d),fwidth(d),d);if(alpha<.01)discard;
         // Contain preserves every command line and the actual source aspect.
         vec2 uv=vUv;float aspect=uSize.x/uSize.y;if(aspect>uAspect)uv.x=(uv.x-.5)*aspect/uAspect+.5;else uv.y=(uv.y-.5)*uAspect/aspect+.5;
         bool matte=any(lessThan(uv,vec2(-0.003))) || any(greaterThan(uv,vec2(1.003)));
         vec3 sampled=uCustom?uCustomColor:matte?vec3(.006,.008,.012):texture2D(uImage,clamp(uv,vec2(0.),vec2(1.))).rgb;
         if(uVideo&&!matte&&!uCustom)sampled=mix(pow(sampled*.9478672986+.0521327014,vec3(2.4)),sampled*.0773993808,lessThanEqual(sampled,vec3(.04045)));
+        if(!matte&&!uCustom&&!uVideo)sampled=tiltWindow(uv,sampled);
         float scan=.985+.015*cos(vUv.y*uCss.y*3.14159265);
         float vignette=1.-.04*pow(length((vUv-.5)*1.4142),3.);
         float grain=(fract(sin(dot(floor(vUv*uCss),vec2(12.9898,78.233))+floor(uTime*12.))*43758.5453)-.5)*.002;
@@ -559,6 +573,46 @@ export function HubScene({
           texture.needsUpdate = true
         }
       }
+      // The Hermes window leans toward the mouse while the mouse is over it.
+      const tilt = material.uniforms.uTilt.value as THREE.Vector2
+      tiltTarget.current.set(0, 0)
+      const mesh = group.children[0]
+      if (
+        texture &&
+        mesh &&
+        path.includes('hermes-workspace-card') &&
+        i === selected &&
+        distance < 0.5 &&
+        !menu.intro.active &&
+        menu.hovered &&
+        menu.mediaTarget?.matches(':hover')
+      ) {
+        const bounds = gl.domElement.getBoundingClientRect()
+        raycaster.current.setFromCamera(
+          new THREE.Vector2(
+            ((mouse.current.x - bounds.left) / bounds.width) * 2 - 1,
+            1 - ((mouse.current.y - bounds.top) / bounds.height) * 2,
+          ),
+          camera,
+        )
+        group.updateMatrixWorld()
+        const hit = raycaster.current.intersectObject(mesh)[0]?.uv
+        if (hit) {
+          // Undo the same fit the shader applies before reading the artwork.
+          const fit = panelWidth / panelHeight / material.uniforms.uAspect.value
+          const u = fit > 1 ? (hit.x - 0.5) * fit + 0.5 : hit.x
+          const v = fit > 1 ? hit.y : (hit.y - 0.5) / fit + 0.5
+          const x =
+            (u * WINDOW.width - (WINDOW.left + WINDOW.right) / 2) /
+            ((WINDOW.right - WINDOW.left) / 2)
+          const y =
+            ((1 - v) * WINDOW.height - (WINDOW.top + WINDOW.bottom) / 2) /
+            ((WINDOW.bottom - WINDOW.top) / 2)
+          if (Math.abs(x) <= 1 && Math.abs(y) <= 1)
+            tiltTarget.current.set(x * WINDOW_TILT, -y * WINDOW_TILT)
+        }
+      }
+      tilt.lerp(tiltTarget.current, 1 - Math.exp(-10 * delta))
       material.uniforms.uDistance.value = distance
       material.uniforms.uOpacity.value =
         loaded.current && texture && view.presentation === 'media'
