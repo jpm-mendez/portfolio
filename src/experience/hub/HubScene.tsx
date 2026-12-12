@@ -16,6 +16,7 @@ import { displayedThemeMix,themeInkMix,themeContour } from '../../core/theme'
 import { CriticalDamper } from '../../core/criticalDamper'
 import { GlassField } from './GlassField'
 import { WINDOW, WINDOW_TILT, windowTiltGLSL } from './windowTilt'
+import { FLASH_SECONDS, flashSweepGLSL } from './flashSweep'
 import { BANNER_FRAMES, BANNER_FRAME_MS, loadBannerFrames } from './bannerFrames'
 import type { PreviewPlayback } from '../../core/previewPlayback'
 import { CursorTrail, trailOutputGLSL } from '../cursor/CursorTrail'
@@ -161,11 +162,13 @@ export function HubScene({
             uDistance: { value: 0 },
             uHeader: { value: new THREE.Vector2() },
             uTilt: { value: new THREE.Vector2() },
+            uFlash: { value: -1 },
           },
           vertexShader:
             'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
           fragmentShader: `varying vec2 vUv;uniform sampler2D uImage;uniform float uAspect,uOpacity,uBrightness,uTime,uDistance;uniform vec2 uSize,uCss,uViewport,uHeader;uniform bool uVideo,uCustom;uniform vec3 uCustomColor;
         ${windowTiltGLSL}
+        ${flashSweepGLSL}
         void main(){vec2 p=(vUv-.5)*uSize;vec2 q=abs(p)-(uSize*.5-vec2(.05));float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.05;float alpha=1.-smoothstep(-fwidth(d),fwidth(d),d);if(alpha<.01)discard;
         // Contain preserves every command line and the actual source aspect.
         vec2 uv=vUv;float aspect=uSize.x/uSize.y;if(aspect>uAspect)uv.x=(uv.x-.5)*aspect/uAspect+.5;else uv.y=(uv.y-.5)*uAspect/aspect+.5;
@@ -173,6 +176,7 @@ export function HubScene({
         vec3 sampled=uCustom?uCustomColor:matte?vec3(.006,.008,.012):texture2D(uImage,clamp(uv,vec2(0.),vec2(1.))).rgb;
         if(uVideo&&!matte&&!uCustom)sampled=mix(pow(sampled*.9478672986+.0521327014,vec3(2.4)),sampled*.0773993808,lessThanEqual(sampled,vec3(.04045)));
         if(!matte&&!uCustom&&!uVideo)sampled=tiltWindow(uv,sampled);
+        if(!matte&&!uCustom&&!uVideo)sampled=flashSweep(uv,sampled);
         float scan=.985+.015*cos(vUv.y*uCss.y*3.14159265);
         float vignette=1.-.04*pow(length((vUv-.5)*1.4142),3.);
         float grain=(fract(sin(dot(floor(vUv*uCss),vec2(12.9898,78.233))+floor(uTime*12.))*43758.5453)-.5)*.002;
@@ -613,6 +617,14 @@ export function HubScene({
         }
       }
       tilt.lerp(tiltTarget.current, 1 - Math.exp(-10 * delta))
+      material.uniforms.uFlash.value =
+        path.includes('codex-hermes-card') &&
+        i === selected &&
+        distance < 0.5 &&
+        clockRunning &&
+        !menu.intro.active
+          ? (menu.clock % FLASH_SECONDS) / FLASH_SECONDS
+          : -1
       material.uniforms.uDistance.value = distance
       material.uniforms.uOpacity.value =
         loaded.current && texture && view.presentation === 'media'
