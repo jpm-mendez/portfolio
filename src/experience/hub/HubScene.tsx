@@ -15,6 +15,7 @@ import { IntroWaves } from './IntroWaves'
 import { displayedThemeMix,themeInkMix,themeContour } from '../../core/theme'
 import { CriticalDamper } from '../../core/criticalDamper'
 import { GlassField } from './GlassField'
+import { BANNER_FRAMES, BANNER_FRAME_MS, loadBannerFrames } from './bannerFrames'
 import type { PreviewPlayback } from '../../core/previewPlayback'
 import { CursorTrail, trailOutputGLSL } from '../cursor/CursorTrail'
 import { worldsTrailOutputGLSL } from '../cursor/WorldsTrailField'
@@ -78,7 +79,14 @@ export function HubScene({
   const svgRasters = useRef(
     new Map<
       THREE.Texture,
-      { img: HTMLImageElement; canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D }
+      {
+        img: HTMLImageElement
+        canvas: HTMLCanvasElement
+        ctx: CanvasRenderingContext2D
+        frames?: HTMLImageElement[]
+        since: number | null
+        shown: number
+      }
     >(),
   )
   const previewTexture = useRef<{
@@ -121,8 +129,6 @@ export function HubScene({
   const hoverDamper = useRef(new CriticalDamper(1))
   const theme = useRef(new THREE.Color(menuViews[0].accent))
   const activeClock = useRef(false)
-  const svgHostRef = useRef<HTMLDivElement | null>(null)
-  const lastSvgTick = useRef(0)
   const resources = useMemo(() => {
     const geometry = mediaGeometry()
     const materials = menuViews.map(
@@ -239,22 +245,6 @@ export function HubScene({
       () => presentation.current.intro,
     )
     const loader = new THREE.TextureLoader()
-    const svgHost = document.createElement('div')
-    svgHost.setAttribute('aria-hidden', 'true')
-    Object.assign(svgHost.style, {
-      position: 'fixed',
-      left: '-9999px',
-      top: '0',
-      width: '1280px',
-      height: '720px',
-      overflow: 'hidden',
-      opacity: '0.01',
-      pointerEvents: 'none',
-      zIndex: '-1',
-      display: 'none',
-    })
-    document.body.appendChild(svgHost)
-    svgHostRef.current = svgHost
     requests.current.clear()
     failedPosters.current.clear()
     loadPoster.current = (path) => {
@@ -279,7 +269,7 @@ export function HubScene({
             texture.dispose()
             return
           }
-          if (path.endsWith('.svg') && texture.image instanceof HTMLImageElement) {
+          if (path.includes('mikuboard.svg') && texture.image instanceof HTMLImageElement) {
             const img = texture.image
             const width = Math.max(img.naturalWidth || 0, 1100)
             const height = img.naturalWidth
@@ -293,15 +283,14 @@ export function HubScene({
               ctx.drawImage(img, 0, 0, width, height)
               texture.image = canvas
               texture.needsUpdate = true
-              svgRasters.current.set(texture, { img, canvas, ctx })
+              svgRasters.current.set(texture, { img, canvas, ctx, since: null, shown: -1 })
             }
-            if (path.includes('mikuboard.svg')) {
-              img.style.width = `${width}px`
-              img.style.height = `${height}px`
-              img.style.maxWidth = 'none'
-              img.style.display = 'block'
-              svgHost.appendChild(img)
-            }
+            void loadBannerFrames(path)
+              .then((frames) => {
+                const raster = svgRasters.current.get(texture)
+                if (raster) raster.frames = frames
+              })
+              .catch((error: unknown) => console.warn('Banner animation unavailable', error))
           }
           texture.colorSpace = THREE.SRGBColorSpace
           texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
@@ -391,8 +380,6 @@ export function HubScene({
       delete diagnostics.__hoverSmoke
       disconnectIntro()
       loaded.current = false
-      svgHost.remove()
-      svgHostRef.current = null
       const dispose = () => {
         svgRasters.current.clear()
         textures.forEach((texture) => texture.dispose())
@@ -490,9 +477,6 @@ export function HubScene({
       }
     }
     const nowMs = performance.now()
-    const svgDue = nowMs - lastSvgTick.current >= 75
-    if (svgDue) lastSvgTick.current = nowMs
-    let svgActive = false
     for (let i = 0; i < menuViews.length; i++) {
       const group = groups.current[i]
       if (!group) continue
@@ -548,23 +532,30 @@ export function HubScene({
       }
       material.uniforms.uSize.value.set(panelWidth, panelHeight)
       const distance = Math.abs(i - menu.rendered * (menuViews.length - 1))
-      if (
-        !isVideo &&
-        texture &&
-        !menu.reduced &&
-        !menu.intro.active &&
-        clockRunning &&
-        i === selected &&
-        path.includes('mikuboard.svg') &&
-        distance < 0.5
-      ) {
-        svgActive = true
-        if (svgDue) {
-          const raster = svgRasters.current.get(texture)
-          if (raster) {
-            raster.ctx.clearRect(0, 0, raster.canvas.width, raster.canvas.height)
-            raster.ctx.drawImage(raster.img, 0, 0, raster.canvas.width, raster.canvas.height)
-          }
+      // The banner plays only while the mouse is over its own panel.
+      const raster = texture && svgRasters.current.get(texture)
+      if (raster && path.includes('mikuboard.svg')) {
+        const playing =
+          raster.frames &&
+          i === selected &&
+          distance < 0.5 &&
+          clockRunning &&
+          !menu.intro.active &&
+          menu.hovered &&
+          menu.mediaTarget?.matches(':hover')
+        if (!playing) raster.since = null
+        else raster.since ??= nowMs
+        const frame =
+          raster.since === null
+            ? -1
+            : Math.floor((nowMs - raster.since) / BANNER_FRAME_MS) % BANNER_FRAMES
+        if (frame !== raster.shown) {
+          raster.shown = frame
+          raster.ctx.clearRect(0, 0, raster.canvas.width, raster.canvas.height)
+          raster.ctx.drawImage(
+            frame < 0 ? raster.img : raster.frames![frame],
+            0, 0, raster.canvas.width, raster.canvas.height,
+          )
           texture.needsUpdate = true
         }
       }
@@ -583,9 +574,6 @@ export function HubScene({
       material.uniforms.uTime.value = menu.reduced ? 0 : menu.clock
       material.uniforms.uBrightness.value =
         preferences.current.settings.displayBrightness / 100
-    }
-    if (svgHostRef.current) {
-      svgHostRef.current.style.display = svgActive ? 'block' : 'none'
     }
     const targets = [...menu.nativeTargets.entries()]
     if (menu.mediaTarget && menuViews[selected].presentation === 'media')
