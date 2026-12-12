@@ -17,6 +17,7 @@ import { CriticalDamper } from '../../core/criticalDamper'
 import { GlassField } from './GlassField'
 import { WINDOW, WINDOW_TILT, windowTiltGLSL } from './windowTilt'
 import { FLASH_SECONDS, flashSweepGLSL } from './flashSweep'
+import { isTouchDevice } from '../../core/touchDevice'
 import { BANNER_FRAMES, BANNER_FRAME_MS, loadBannerFrames } from './bannerFrames'
 import type { PreviewPlayback } from '../../core/previewPlayback'
 import { CursorTrail, trailOutputGLSL } from '../cursor/CursorTrail'
@@ -550,7 +551,7 @@ export function HubScene({
       }
       material.uniforms.uSize.value.set(panelWidth, panelHeight)
       const distance = Math.abs(i - menu.rendered * (menuViews.length - 1))
-      // The banner plays only while the mouse is over its own panel.
+      // With a mouse the banner plays on hover; touch screens have none, so it just plays.
       const raster = texture && svgRasters.current.get(texture)
       if (raster && path.includes('mikuboard.svg')) {
         const playing =
@@ -559,8 +560,7 @@ export function HubScene({
           distance < 0.5 &&
           clockRunning &&
           !menu.intro.active &&
-          menu.hovered &&
-          menu.mediaTarget?.matches(':hover')
+          (isTouchDevice() || (menu.hovered && menu.mediaTarget?.matches(':hover')))
         if (!playing) raster.since = null
         else raster.since ??= nowMs
         const frame =
