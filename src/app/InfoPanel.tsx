@@ -4,6 +4,7 @@ import { useNonmodalDialog } from '../hooks/useNonmodalDialog'
 import { useGlassDialogMotion } from '../hooks/useGlassDialogMotion'
 import { useRef } from 'react'
 import { contact } from '../content/portfolio'
+import { mailLink } from '../core/mailLink'
 import { withBase } from '../core/baseUrl'
 export function InfoPanel({
   open,
@@ -56,7 +57,7 @@ export function InfoPanel({
           <p>3rd Year Computer Science from Philippines</p>
           <p className="info-location">Philippines</p>
           <div className="info-links">
-            <a href={`mailto:${contact.email}`}>Email ↗</a>
+            <a {...mailLink(contact.email)}>Email ↗</a>
             <a href={contact.github} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>

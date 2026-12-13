@@ -66,6 +66,8 @@ export type GooeyNavSize = keyof typeof SIZES
 type NavItem = {
   label: string
   href?: string
+  target?: string
+  rel?: string
   icon?: ReactNode
   id?: string
   expanded?: boolean
@@ -176,6 +178,8 @@ type NavLabelProps = NavItem & {
 function NavLabel({
   label,
   href,
+  target,
+  rel,
   icon,
   isActive,
   size,
@@ -204,7 +208,7 @@ function NavLabel({
   } as const
 
   return href ? (
-    <a href={href} {...props}>
+    <a href={href} target={target} rel={rel} {...props}>
       {icon}
       {label}
     </a>

@@ -34,6 +34,7 @@ import { stripBase, withBase } from '../core/baseUrl'
 import { ExperienceCanvas } from '../experience/ExperienceCanvas'
 import { PelagicCaseStudy } from './PelagicCaseStudy'
 import { pelagic } from '../content/destinations'
+import { mailLink } from '../core/mailLink'
 import { contact } from '../content/portfolio'
 import '../styles/selection-hub.css'
 import { InfoPanel } from './InfoPanel'
@@ -513,7 +514,7 @@ function Home({ route }: { route: string }) {
                 {
                   label: 'Contact',
                   icon: <NavIcon kind="contact" />,
-                  href: `mailto:${contact.email}`,
+                  ...mailLink(contact.email),
                 },
               ]}
               onChange={(index) => {
