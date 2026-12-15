@@ -114,7 +114,7 @@ const catalogue: Project[] = content.map(
           : name === 'jpm-mendez'
             ? 'activity'
             : 'media',
-      previewMotion: name === 'miku-hyprland-setup',
+      previewMotion: false,
       accent: order.find((item) => item.id === String(repo.id))!.accent,
       publishedRevision: repo.observed_head ?? '',
       capturedSourceRevision: repo.observed_head ?? '',
@@ -130,14 +130,8 @@ const catalogue: Project[] = content.map(
       mp4: '',
       portraitVideo: '',
       portraitMp4: '',
-      gif:
-        name === 'miku-hyprland-setup'
-          ? withBase('/assets/previews/miku-desktop.gif')
-          : '',
-      portraitGif:
-        name === 'miku-hyprland-setup'
-          ? withBase('/assets/previews/miku-desktop.gif')
-          : '',
+      gif: '',
+      portraitGif: '',
       background,
     }
   },
