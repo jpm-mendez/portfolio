@@ -39,6 +39,15 @@ const content = [
     '#020b17',
   ],
   [
+    'miku-hyprland-setup',
+    'Miku Desktop',
+    ['Miku', 'Desktop'],
+    'Hatsune Miku themed Arch Linux and Hyprland desktop built on Quickshell.',
+    'desktop',
+    '/assets/previews/miku-desktop-poster.webp',
+    '#0c1019',
+  ],
+  [
     'MikuBoard',
     'MikuBoard',
     ['MikuBoard'],

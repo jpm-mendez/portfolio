@@ -8,7 +8,7 @@
 
 # John Paulo Mendez · Portfolio
 
-**Six real projects. Direct links to the work.**<br>
+**Seven real projects. Direct links to the work.**<br>
 An interactive 3D portfolio with a living typographic opening, a scrolling project reel, and direct project links.
 
 [![React](https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61dafb)](https://react.dev/)
@@ -23,11 +23,12 @@ An interactive 3D portfolio with a living typographic opening, a scrolling proje
 ## Projects
 
 1. **[Portfolio](https://github.com/jpm-mendez/portfolio)** — Interactive 3D typographic intro, scrolling reel, and live glass controls.
-2. **[MikuBoard](https://github.com/jpm-mendez/MikuBoard)** — Real-time RVC v2 voice conversion, hotkey soundboard, and virtual mic routing for Windows.
-3. **[Hermes Workspace](https://github.com/jpm-mendez/hermes-workspace)** — Local conversations, persistent projects, and explicit permission boundaries.
-4. **[FeliVet Insight](https://github.com/jpm-mendez/Felivet)** — On-device feline skin screening with YOLOv11 and clinical triage.
-5. **[Codex × Hermes](https://github.com/jpm-mendez/codex-hermes-router)** — Authority-aware local inference offload for Codex.
-6. **[GitHub Profile](https://github.com/jpm-mendez)** — Documentation linking my public work.
+2. **[Miku Desktop](https://github.com/jpm-mendez/miku-hyprland-setup)** — Hatsune Miku themed Arch Linux and Hyprland desktop built on Quickshell.
+3. **[MikuBoard](https://github.com/jpm-mendez/MikuBoard)** — Real-time RVC v2 voice conversion, hotkey soundboard, and virtual mic routing for Windows.
+4. **[Hermes Workspace](https://github.com/jpm-mendez/hermes-workspace)** — Local conversations, persistent projects, and explicit permission boundaries.
+5. **[FeliVet Insight](https://github.com/jpm-mendez/Felivet)** — On-device feline skin screening with YOLOv11 and clinical triage.
+6. **[Codex × Hermes](https://github.com/jpm-mendez/codex-hermes-router)** — Authority-aware local inference offload for Codex.
+7. **[GitHub Profile](https://github.com/jpm-mendez)** — Documentation linking my public work.
 
 ## The experience
 

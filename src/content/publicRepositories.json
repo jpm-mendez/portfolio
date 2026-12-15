@@ -3,7 +3,7 @@
   "complete": true,
   "pages": 1,
   "public_owner": "jpm-mendez",
-  "count": 6,
+  "count": 7,
   "repositories": [
     {
       "archived": false,
@@ -18,6 +18,20 @@
       "license": null,
       "observed_head": "main",
       "observed_utc": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Hatsune Miku themed Arch Linux and Hyprland desktop built on Quickshell.",
+      "fork": false,
+      "full_name": "jpm-mendez/miku-hyprland-setup",
+      "html_url": "https://github.com/jpm-mendez/miku-hyprland-setup",
+      "id": 1000000003,
+      "name": "miku-hyprland-setup",
+      "updated_at": "2026-12-15T00:00:00Z",
+      "license": null,
+      "observed_head": "main",
+      "observed_utc": "2026-12-15T00:00:00+00:00"
     },
     {
       "archived": false,

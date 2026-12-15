@@ -11,6 +11,16 @@
   },
   {
     "position": 2,
+    "id": "1000000003",
+    "full_name": "jpm-mendez/miku-hyprland-setup",
+    "title": "Miku Desktop",
+    "sequence_class": "visual",
+    "accent": "#39C5BB",
+    "presentation": "real-source-media",
+    "repository": "https://github.com/jpm-mendez/miku-hyprland-setup"
+  },
+  {
+    "position": 3,
     "id": "1000000001",
     "full_name": "jpm-mendez/MikuBoard",
     "title": "MikuBoard",
@@ -20,7 +30,7 @@
     "repository": "https://github.com/jpm-mendez/MikuBoard"
   },
   {
-    "position": 3,
+    "position": 4,
     "id": "1492337733",
     "full_name": "jpm-mendez/hermes-workspace",
     "title": "Hermes Workspace",
@@ -30,7 +40,7 @@
     "repository": "https://github.com/jpm-mendez/hermes-workspace"
   },
   {
-    "position": 4,
+    "position": 5,
     "id": "1000000002",
     "full_name": "jpm-mendez/Felivet",
     "title": "FeliVet Insight",
@@ -40,7 +50,7 @@
     "repository": "https://github.com/jpm-mendez/Felivet"
   },
   {
-    "position": 5,
+    "position": 6,
     "id": "1492275180",
     "full_name": "jpm-mendez/codex-hermes-router",
     "title": "Codex × Hermes",
@@ -50,7 +60,7 @@
     "repository": "https://github.com/jpm-mendez/codex-hermes-router"
   },
   {
-    "position": 6,
+    "position": 7,
     "id": "1353608040",
     "full_name": "jpm-mendez/jpm-mendez",
     "title": "GitHub Profile",

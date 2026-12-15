@@ -9,6 +9,14 @@ const copy: Record<string, { overview: string; details: string[] }> = {
       'The active site includes the typography intro, project reel and accessible controls.',
     ],
   },
+  '1000000003': {
+    overview:
+      'Miku Desktop is a Hatsune Miku themed Arch Linux and Hyprland desktop with a custom Quickshell sidebar, a dashboard, a rain lock screen and Light, Miku and Dark appearances.',
+    details: [
+      'Adapted from an MIT-licensed Hyprland setup, recoloured and re-themed, with install, monitor setup and recovery tools.',
+      'Still an untested adaptation: the files have only been checked for syntax.',
+    ],
+  },
   '1000000001': {
     overview:
       'MikuBoard is a Windows desktop application that turns your microphone into Hatsune Miku and mixes it with soundboard clips into a virtual microphone for Discord, Roblox Voice Chat, VRChat, OBS, and PC games.',
