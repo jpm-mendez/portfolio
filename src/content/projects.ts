@@ -94,6 +94,25 @@ const content = [
   ],
 ] as const
 
+// Hover plays the full 1920x1080 recording. The still stands in as the GIF
+// fallback, which only runs where neither WebM nor H.264 is available.
+const mikuDesktopMotion = {
+  video: withBase('/assets/previews/miku-desktop.webm'),
+  mp4: withBase('/assets/previews/miku-desktop.mp4'),
+  portraitVideo: withBase('/assets/previews/miku-desktop.webm'),
+  portraitMp4: withBase('/assets/previews/miku-desktop.mp4'),
+  gif: withBase('/assets/previews/miku-desktop-poster.webp'),
+  portraitGif: withBase('/assets/previews/miku-desktop-poster.webp'),
+}
+const noMotion = {
+  video: '',
+  mp4: '',
+  portraitVideo: '',
+  portraitMp4: '',
+  gif: '',
+  portraitGif: '',
+}
+
 const catalogue: Project[] = content.map(
   ([name, title, lines, description, kind, mediaPath, background]) => {
     const repo = snapshot.repositories.find((item) => item.name === name)
@@ -114,7 +133,7 @@ const catalogue: Project[] = content.map(
           : name === 'jpm-mendez'
             ? 'activity'
             : 'media',
-      previewMotion: false,
+      previewMotion: name === 'miku-hyprland-setup',
       accent: order.find((item) => item.id === String(repo.id))!.accent,
       publishedRevision: repo.observed_head ?? '',
       capturedSourceRevision: repo.observed_head ?? '',
@@ -126,12 +145,7 @@ const catalogue: Project[] = content.map(
       },
       image: withBase(mediaPath),
       portrait: withBase(mediaPath),
-      video: '',
-      mp4: '',
-      portraitVideo: '',
-      portraitMp4: '',
-      gif: '',
-      portraitGif: '',
+      ...(name === 'miku-hyprland-setup' ? mikuDesktopMotion : noMotion),
       background,
     }
   },
