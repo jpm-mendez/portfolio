@@ -36,9 +36,11 @@ The opening is an infinite field of type. Rings fill the field around a small ca
 | <img src="showcase/github/jpm/jpm-opening-dark.webp" alt="Dark Ringwriter opening with concentric type and portfolio navigation" width="100%"> | <img src="showcase/github/jpm/jpm-projects-mikuboard.webp" alt="Project reel presentation with animated preview and position wave" width="100%"> |
 | Infinite type, pointer ripples and held zoom | Counter-traveling native text and media, hover previews and exact project position |
 
-<img src="showcase/github/jpm/portfolio-demo.gif" alt="Browser recording of the portfolio: opening, entering the project reel, and flying-pane transitions" width="100%">
+<a href="showcase/github/jpm/portfolio-demo.mp4">
+  <img src="showcase/github/jpm/portfolio-demo.webp" alt="Browser recording of the portfolio: opening, entering the project reel, and flying-pane transitions (1920×1080, 30 fps)" width="100%">
+</a>
 
-A real browser recording of the opening, project reel entry, and glass pane transitions.
+A real browser recording of the opening, project reel entry, and glass pane transitions · [Watch full 1080p 60fps MP4 ↗](showcase/github/jpm/portfolio-demo.mp4)
 
 ### Light and dark
 
