@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://jpm-mendez.github.io/portfolio/">
-  <img src="showcase/github/jpm/jpm-opening-dark.webp" alt="John Paulo Mendez portfolio opening — concentric Ringwriter typography in dark mode" width="100%">
+  <img src="showcase/github/portfolio-current-intro-v282.gif" alt="Portfolio intro — continuous ring typography" width="100%">
 </a>
 
 # John Paulo Mendez · Portfolio
