@@ -40,7 +40,7 @@ The opening is an infinite field of type. Rings fill the field around a small ca
   <img src="showcase/github/jpm/portfolio-demo.webp" alt="Browser recording of the portfolio: opening, entering the project reel, and flying-pane transitions (1920×1080, 30 fps)" width="100%">
 </a>
 
-A real browser recording of the opening, project reel entry, and glass pane transitions · [Watch full 1080p 60fps MP4 ↗](showcase/github/jpm/portfolio-demo.mp4)
+A real browser recording of the opening, project reel entry, and glass pane transitions
 
 ### Light and dark
 
