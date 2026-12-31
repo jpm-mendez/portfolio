@@ -18,7 +18,7 @@ import { GlassField } from './GlassField'
 import { WINDOW, WINDOW_TILT, windowTiltGLSL } from './windowTilt'
 import { FLASH_SECONDS, flashSweepGLSL } from './flashSweep'
 import { isTouchDevice } from '../../core/touchDevice'
-import { BANNER_FRAMES, BANNER_FRAME_MS, loadBannerFrames } from './bannerFrames'
+import { type BannerConfig, getBannerConfig, loadBannerFrames } from './bannerFrames'
 import type { PreviewPlayback } from '../../core/previewPlayback'
 import { CursorTrail, trailOutputGLSL } from '../cursor/CursorTrail'
 import { worldsTrailOutputGLSL } from '../cursor/WorldsTrailField'
@@ -80,7 +80,10 @@ export function HubScene({
   const needsRepaint = useRef(false)
   const media = useRef(new Map<string, THREE.Texture>())
   const banners = useRef(
-    new Map<THREE.Texture, { frames: THREE.Texture[]; since: number | null }>(),
+    new Map<
+      THREE.Texture,
+      { config: BannerConfig; frames: THREE.Texture[]; since: number | null }
+    >(),
   )
   const previewTexture = useRef<{
     video: HTMLVideoElement
@@ -282,10 +285,11 @@ export function HubScene({
           texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
           gl.initTexture(texture)
           textures.set(path, texture)
-          if (path.includes('mikuboard.svg')) {
-            const banner = { frames: [] as THREE.Texture[], since: null }
+          const bannerConfig = getBannerConfig(path)
+          if (bannerConfig) {
+            const banner = { config: bannerConfig, frames: [] as THREE.Texture[], since: null }
             banners.current.set(texture, banner)
-            void loadBannerFrames(path)
+            void loadBannerFrames(path, bannerConfig)
               .then((stills) => {
                 if (!alive) return
                 banner.frames = stills.map((still) => {
@@ -539,7 +543,7 @@ export function HubScene({
       const banner = texture && banners.current.get(texture)
       if (banner) {
         const playing =
-          banner.frames.length === BANNER_FRAMES &&
+          banner.frames.length === banner.config.frames &&
           i === selected &&
           distance < 0.5 &&
           clockRunning &&
@@ -551,7 +555,8 @@ export function HubScene({
           banner.since === null
             ? texture
             : banner.frames[
-                Math.floor((nowMs - banner.since) / BANNER_FRAME_MS) % BANNER_FRAMES
+                Math.floor((nowMs - banner.since) / banner.config.frameMs) %
+                  banner.config.frames
               ]
       }
       // The Hermes window leans toward the mouse while the mouse is over it.
