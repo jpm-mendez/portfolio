@@ -18,7 +18,7 @@ import { GlassField } from './GlassField'
 import { WINDOW, WINDOW_TILT, windowTiltGLSL } from './windowTilt'
 import { FLASH_SECONDS, flashSweepGLSL } from './flashSweep'
 import { isTouchDevice } from '../../core/touchDevice'
-import { type BannerConfig, getBannerConfig, loadBannerFrames } from './bannerFrames'
+import { BANNER_FRAMES, BANNER_FRAME_MS, loadBannerFrames } from './bannerFrames'
 import type { PreviewPlayback } from '../../core/previewPlayback'
 import { CursorTrail, trailOutputGLSL } from '../cursor/CursorTrail'
 import { worldsTrailOutputGLSL } from '../cursor/WorldsTrailField'
@@ -80,11 +80,9 @@ export function HubScene({
   const needsRepaint = useRef(false)
   const media = useRef(new Map<string, THREE.Texture>())
   const banners = useRef(
-    new Map<
-      THREE.Texture,
-      { config: BannerConfig; frames: THREE.Texture[]; since: number | null }
-    >(),
+    new Map<THREE.Texture, { frames: THREE.Texture[]; since: number | null }>(),
   )
+  const nodSince = useRef<number | null>(null)
   const previewTexture = useRef<{
     video: HTMLVideoElement
     texture: THREE.VideoTexture
@@ -157,17 +155,31 @@ export function HubScene({
             uHeader: { value: new THREE.Vector2() },
             uTilt: { value: new THREE.Vector2() },
             uFlash: { value: -1 },
+            uNod: { value: 0 },
           },
           vertexShader:
             'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-          fragmentShader: `varying vec2 vUv;uniform sampler2D uImage;uniform float uAspect,uOpacity,uBrightness,uTime,uDistance;uniform vec2 uSize,uCss,uViewport,uHeader;uniform bool uVideo,uCustom;uniform vec3 uCustomColor;
+          fragmentShader: `varying vec2 vUv;uniform sampler2D uImage;uniform float uAspect,uOpacity,uBrightness,uTime,uDistance,uNod;uniform vec2 uSize,uCss,uViewport,uHeader;uniform bool uVideo,uCustom;uniform vec3 uCustomColor;
         ${windowTiltGLSL}
         ${flashSweepGLSL}
+        vec3 sampleCard(vec2 uv){
+          if(abs(uNod)>.0001&&uv.x>.462){
+            vec2 pivot=vec2(.74,.04);
+            float a=-uNod*.026;
+            float c=cos(a),s=sin(a);
+            vec2 off=vec2(-.0016,-.007)*uNod;
+            vec2 p=uv-off-pivot;
+            p=vec2(c*p.x-s*p.y,s*p.x+c*p.y)+pivot;
+            if(p.x<.462||p.x>1.||p.y<0.||p.y>1.)return vec3(0.);
+            return texture2D(uImage,p).rgb;
+          }
+          return texture2D(uImage,clamp(uv,vec2(0.),vec2(1.))).rgb;
+        }
         void main(){vec2 p=(vUv-.5)*uSize;vec2 q=abs(p)-(uSize*.5-vec2(.05));float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.05;float alpha=1.-smoothstep(-fwidth(d),fwidth(d),d);if(alpha<.01)discard;
         // Contain preserves every command line and the actual source aspect.
         vec2 uv=vUv;float aspect=uSize.x/uSize.y;if(aspect>uAspect)uv.x=(uv.x-.5)*aspect/uAspect+.5;else uv.y=(uv.y-.5)*uAspect/aspect+.5;
         bool matte=any(lessThan(uv,vec2(-0.003))) || any(greaterThan(uv,vec2(1.003)));
-        vec3 sampled=uCustom?uCustomColor:matte?vec3(.006,.008,.012):texture2D(uImage,clamp(uv,vec2(0.),vec2(1.))).rgb;
+        vec3 sampled=uCustom?uCustomColor:matte?vec3(.006,.008,.012):sampleCard(uv);
         if(uVideo&&!matte&&!uCustom)sampled=mix(pow(sampled*.9478672986+.0521327014,vec3(2.4)),sampled*.0773993808,lessThanEqual(sampled,vec3(.04045)));
         if(!matte&&!uCustom&&!uVideo)sampled=tiltWindow(uv,sampled);
         if(!matte&&!uCustom&&!uVideo)sampled=flashSweep(uv,sampled);
@@ -285,11 +297,10 @@ export function HubScene({
           texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
           gl.initTexture(texture)
           textures.set(path, texture)
-          const bannerConfig = getBannerConfig(path)
-          if (bannerConfig) {
-            const banner = { config: bannerConfig, frames: [] as THREE.Texture[], since: null }
+          if (path.includes('mikuboard.svg')) {
+            const banner = { frames: [] as THREE.Texture[], since: null }
             banners.current.set(texture, banner)
-            void loadBannerFrames(path, bannerConfig)
+            void loadBannerFrames(path)
               .then((stills) => {
                 if (!alive) return
                 banner.frames = stills.map((still) => {
@@ -543,7 +554,7 @@ export function HubScene({
       const banner = texture && banners.current.get(texture)
       if (banner) {
         const playing =
-          banner.frames.length === banner.config.frames &&
+          banner.frames.length === BANNER_FRAMES &&
           i === selected &&
           distance < 0.5 &&
           clockRunning &&
@@ -555,9 +566,28 @@ export function HubScene({
           banner.since === null
             ? texture
             : banner.frames[
-                Math.floor((nowMs - banner.since) / banner.config.frameMs) %
-                  banner.config.frames
+                Math.floor((nowMs - banner.since) / BANNER_FRAME_MS) % BANNER_FRAMES
               ]
+      }
+      // Smooth 60fps GPU nod on the CachyOS portrait while hovered (or on touch).
+      if (path.includes('cachy-os-card')) {
+        const nodding =
+          i === selected &&
+          distance < 0.5 &&
+          clockRunning &&
+          !menu.intro.active &&
+          (isTouchDevice() || (menu.hovered && menu.mediaTarget?.matches(':hover')))
+        if (nodding) {
+          nodSince.current ??= nowMs
+          const phase = ((nowMs - nodSince.current) / 4000) * Math.PI * 2
+          const target = 0.5 - 0.5 * Math.cos(phase)
+          material.uniforms.uNod.value +=
+            (target - material.uniforms.uNod.value) * (1 - Math.exp(-12 * delta))
+        } else {
+          nodSince.current = null
+          material.uniforms.uNod.value *= Math.exp(-8 * delta)
+          if (material.uniforms.uNod.value < 0.001) material.uniforms.uNod.value = 0
+        }
       }
       // The Hermes window leans toward the mouse while the mouse is over it.
       const tilt = material.uniforms.uTilt.value as THREE.Vector2
