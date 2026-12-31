@@ -21,16 +21,6 @@
   },
   {
     "position": 3,
-    "id": "1506414755",
-    "full_name": "jpm-mendez/cachy-os",
-    "title": "CachyOS Dotfiles",
-    "sequence_class": "visual",
-    "accent": "#C8D0DC",
-    "presentation": "real-source-media",
-    "repository": "https://github.com/jpm-mendez/cachy-os"
-  },
-  {
-    "position": 4,
     "id": "1000000001",
     "full_name": "jpm-mendez/MikuBoard",
     "title": "MikuBoard",
@@ -40,7 +30,7 @@
     "repository": "https://github.com/jpm-mendez/MikuBoard"
   },
   {
-    "position": 5,
+    "position": 4,
     "id": "1492337733",
     "full_name": "jpm-mendez/hermes-workspace",
     "title": "Hermes Workspace",
@@ -50,17 +40,17 @@
     "repository": "https://github.com/jpm-mendez/hermes-workspace"
   },
   {
-    "position": 6,
-    "id": "1000000002",
-    "full_name": "jpm-mendez/Felivet",
-    "title": "FeliVet Insight",
+    "position": 5,
+    "id": "1506414755",
+    "full_name": "jpm-mendez/cachy-os",
+    "title": "CachyOS Dotfiles",
     "sequence_class": "visual",
-    "accent": "#AD62FF",
+    "accent": "#D8D8D8",
     "presentation": "real-source-media",
-    "repository": "https://github.com/jpm-mendez/Felivet"
+    "repository": "https://github.com/jpm-mendez/cachy-os"
   },
   {
-    "position": 7,
+    "position": 6,
     "id": "1492275180",
     "full_name": "jpm-mendez/codex-hermes-router",
     "title": "Codex × Hermes",
@@ -68,6 +58,16 @@
     "accent": "#5CE1E6",
     "presentation": "real-source-media",
     "repository": "https://github.com/jpm-mendez/codex-hermes-router"
+  },
+  {
+    "position": 7,
+    "id": "1000000002",
+    "full_name": "jpm-mendez/Felivet",
+    "title": "FeliVet Insight",
+    "sequence_class": "visual",
+    "accent": "#AD62FF",
+    "presentation": "real-source-media",
+    "repository": "https://github.com/jpm-mendez/Felivet"
   },
   {
     "position": 8,

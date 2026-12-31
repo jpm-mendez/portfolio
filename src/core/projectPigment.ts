@@ -47,9 +47,10 @@ export function deriveProjectPigment(hex: string): Pigment {
   const linear = srgb.map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
   const [l, a, b] = linearToLab(linear)
   const chroma = Math.hypot(a, b), hue = Math.atan2(b, a)
-  // Keep the newly authored vivid accents bright. The former .17 lightness
-  // subtraction made warm hues brown and dulled the head against dark frames.
-  return gamut(Math.max(.72, Math.min(.88, l)), Math.max(.14, chroma), hue)
+  // Keep vivid accents bright. True monochrome accents (tiny chroma) stay neutral
+  // instead of being pushed into an unintended hue by the chroma floor.
+  const targetChroma = chroma < .04 ? 0 : Math.max(.14, chroma)
+  return gamut(Math.max(.72, Math.min(.88, l)), targetChroma, hue)
 }
 export function mixProjectPigment(from: Pigment, to: Pigment, progress: number, out?: Pigment): Pigment {
   const t = Math.max(0, Math.min(1, progress))
