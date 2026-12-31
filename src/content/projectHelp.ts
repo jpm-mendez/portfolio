@@ -17,6 +17,14 @@ const copy: Record<string, { overview: string; details: string[] }> = {
       'Still an untested adaptation: the files have only been checked for syntax.',
     ],
   },
+  '1506414755': {
+    overview:
+      'A minimal monochrome CachyOS Hyprland desktop built around Caelestia Shell, featuring a native 1920×1080 wallpaper, switchable accent colors, and keyboard-driven navigation.',
+    details: [
+      'Includes an interactive showcase, doctor/plan/verify installer with transaction-based rollback, and VS Code theming.',
+      'MIT-licensed dotfiles covering dashboard, media, performance, weather, launcher, and session controls.',
+    ],
+  },
   '1000000001': {
     overview:
       'MikuBoard is a Windows desktop application that turns your microphone into Hatsune Miku and mixes it with soundboard clips into a virtual microphone for Discord, Roblox Voice Chat, VRChat, OBS, and PC games.',

@@ -3,7 +3,7 @@
   "complete": true,
   "pages": 1,
   "public_owner": "jpm-mendez",
-  "count": 7,
+  "count": 8,
   "repositories": [
     {
       "archived": false,
@@ -32,6 +32,20 @@
       "license": null,
       "observed_head": "main",
       "observed_utc": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Monochrome CachyOS Hyprland + Caelestia dotfiles by John Paulo Mendez",
+      "fork": false,
+      "full_name": "jpm-mendez/cachy-os",
+      "html_url": "https://github.com/jpm-mendez/cachy-os",
+      "id": 1506414755,
+      "name": "cachy-os",
+      "updated_at": "2026-12-22T01:25:24Z",
+      "license": "MIT",
+      "observed_head": "main",
+      "observed_utc": "2026-12-31T00:00:00+00:00"
     },
     {
       "archived": false,

@@ -48,6 +48,15 @@ const content = [
     '#0c1019',
   ],
   [
+    'cachy-os',
+    'CachyOS Dotfiles',
+    ['CachyOS', 'Dotfiles'],
+    'Monochrome Hyprland desktop built around Caelestia Shell with switchable accents.',
+    'desktop',
+    '/assets/previews/cachy-os-card.svg',
+    '#000000',
+  ],
+  [
     'MikuBoard',
     'MikuBoard',
     ['MikuBoard'],

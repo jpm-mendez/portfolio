@@ -8,7 +8,7 @@
 
 # John Paulo Mendez · Portfolio
 
-**Seven real projects. Direct links to the work.**<br>
+**Eight real projects. Direct links to the work.**<br>
 An interactive 3D portfolio with a living typographic opening, a scrolling project reel, responsive light/dark controls, and direct project links.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0ea5e9?logo=githubpages&logoColor=white)](https://jpm-mendez.github.io/portfolio/)
@@ -69,7 +69,7 @@ Mobile has its own composition, safe edge spacing, scrollable pane bodies and pe
 | Area | Behavior |
 |:---|:---|
 | Opening | Continuous sharp Ringwriter, slowly arriving outer rings, pressure hold and reversible zoom |
-| Projects | Seven real entries, manual scrolling, hover media/video/shader animations and direct selection |
+| Projects | Eight real entries, manual scrolling, hover media/video/shader animations and direct selection |
 | Position rail | Displayed-position bulge on 21 fine ticks, stronger pointer hover and settled project markers |
 | Panes | Real-content flying-pane tile animations, native controls, immediate dismissal and shared Close |
 | Liquid glass | Real-time WebGL refraction (`GlassLayer`) paired with `GlassDomMirror` |
